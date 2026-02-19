@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaBank Admin | Gestion des Cartes</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="accounts.css"> <style>
+        /* Styles spécifiques pour les cartes si nécessaire, à ajouter ici ou dans accounts.css */
+        .card-number-hidden {
+            font-family: monospace; /* Pour que les * soient bien alignées */
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <span>NexaBank Admin</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-title">Menu Principal</p>
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="clients.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="accounts.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Comptes</span>
+            </a>
+            <a href="transactions.html" class="nav-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transactions</span>
+            </a>
+            <a href="cards.html" class="nav-item active"> <i class="fas fa-credit-card"></i>
+                <span>Cartes</span>
+            </a>
+
+            <p class="nav-title">Administration</p>
+            <!--<a href="reports.html" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Rapports</span>
+            </a>-->
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+            <!--<a href="support.html" class="nav-item">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </a>-->
+        </nav>
+    </aside>
+
+    <div class="dashboard-container">
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Gestion des Cartes</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="add-card-btn"><i class="fas fa-plus"></i> Émettre une carte</button>
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="filters-container">
+                    <input type="text" id="search-input" placeholder="Rechercher par numéro de carte ou titulaire...">
+                    <select id="status-filter">
+                        <option value="">Tous les statuts</option>
+                        <option value="active">Active</option>
+                        <option value="blocked">Bloquée</option>
+                        <option value="expired">Expirée</option>
+                        <option value="canceled">Annulée</option>
+                    </select>
+                    <button class="btn btn-secondary" id="apply-filters-btn"><i class="fas fa-filter"></i> Appliquer les filtres</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Numéro de carte</th>
+                                <th>Type de carte</th>
+                                <th>Titulaire</th>
+                                <th>Date d'expiration</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cards-table-body">
+                            </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination-controls">
+                    <button id="prev-page-btn" class="btn btn-pagination" disabled><i class="fas fa-chevron-left"></i> Précédent</button>
+                    <span id="page-info">Page 1</span>
+                    <button id="next-page-btn" class="btn btn-pagination"><i class="fas fa-chevron-right"></i> Suivant</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="card-details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Détails de la Carte</h2>
+            <div id="modal-body-content">
+                </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="close-modal-btn">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-card-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Émettre une nouvelle Carte</h2>
+            <form id="add-card-form">
+                <div class="form-group">
+                    <label for="new-card-account-id">ID Compte Client:</label>
+                    <input type="text" id="new-card-account-id" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-card-type">Type de Carte:</label>
+                    <select id="new-card-type" required>
+                        <option value="debit">Débit</option>
+                        <option value="credit">Crédit</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="new-card-holder-name">Nom du titulaire (optionnel si lié au compte):</label>
+                    <input type="text" id="new-card-holder-name">
+                </div>
+                <button type="submit" class="btn btn-primary">Émettre</button>
+            </form>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('add-card-modal')">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Début du code de modal.js (peut être réutilisé ou adapté) ---
+        let activeModalElement = null;
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                modal.removeEventListener('click', handleOutsideClick); 
+                modal.addEventListener('click', handleOutsideClick);
+                activeModalElement = modal;
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                modal.removeEventListener('click', handleOutsideClick);
+                activeModalElement = null;
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        function handleOutsideClick(event) {
+            if (event.target === event.currentTarget) {
+                closeModal(event.currentTarget.id);
+            }
+        }
+        // --- Fin du code de modal.js ---
+
+
+        // --- Début du code de cards.js (nouveau script pour les cartes) ---
+    const API_BASE_URL = 'http://localhost:5000/api/admin'; 
+
+    let currentPage = 1;
+    const limit = 10; 
+    let totalPages = 1; 
+
+    const cardsTableBody = document.getElementById('cards-table-body');
+    const searchInput = document.getElementById('search-input');
+    const statusFilter = document.getElementById('status-filter');
+    const applyFiltersBtn = document.getElementById('apply-filters-btn');
+    const prevPageBtn = document.getElementById('prev-page-btn');
+    const nextPageBtn = document.getElementById('next-page-btn');
+    const pageInfoSpan = document.getElementById('page-info');
+    const addCardBtn = document.getElementById('add-card-btn');
+    const addCardForm = document.getElementById('add-card-form');
+
+    // Fonction pour charger les cartes depuis l'API
+    async function loadCards() {
+        cardsTableBody.innerHTML = '<tr><td colspan="6" class="loading-message"><i class="fas fa-spinner fa-spin"></i> Chargement des cartes...</td></tr>';
+        
+        const searchTerm = searchInput.value;
+        const filterStatus = statusFilter.value;
+        const offset = (currentPage - 1) * limit;
+
+        let url = `${API_BASE_URL}/cards?limit=${limit}&offset=${offset}`;
+        if (searchTerm) {
+            url += `&search=${encodeURIComponent(searchTerm)}`;
+        }
+        if (filterStatus) {
+            url += `&status=${encodeURIComponent(filterStatus)}`;
+        }
+
+        const token = localStorage.getItem('adminToken'); 
+
+        if (!token) {
+            console.error("Aucun jeton d'authentification trouvé. L'accès est non autorisé.");
+            cardsTableBody.innerHTML = '<tr><td colspan="6" class="error-message"><i class="fas fa-lock"></i> Vous devez être connecté pour voir cette page.</td></tr>';
+            // window.location.href = 'login.html'; 
+            return; 
+        }
+
+        try {
+            const response = await fetch(url, {
+                headers: {
+                    'Authorization': `Bearer ${token}` 
+                }
+            });
+
+            if (!response.ok) {
+                if (response.status === 401) {
+                    console.error("Jeton d'authentification invalide ou expiré. Veuillez vous reconnecter.");
+                    localStorage.removeItem('adminToken');
+                    cardsTableBody.innerHTML = '<tr><td colspan="6" class="error-message"><i class="fas fa-user-times"></i> Session expirée. Veuillez vous reconnecter.</td></tr>';
+                    // window.location.href = 'login.html';
+                    return;
+                }
+                throw new Error(`Erreur HTTP: ${response.status}`);
+            }
+
+            const data = await response.json(); 
+            const cards = data; // 'data' est le tableau des cartes
+            const totalCards = cards.length; 
+
+            totalPages = Math.ceil(totalCards / limit); 
+            updatePaginationControls();
+
+            cardsTableBody.innerHTML = ''; 
+            
+            if (cards.length === 0) {
+                cardsTableBody.innerHTML = '<tr><td colspan="6" class="no-data-message">Aucune carte trouvée avec ces critères.</td></tr>';
+                return;
+            }
+
+            cards.forEach(card => {
+                const row = document.createElement('tr');
+                // Assurez la robustesse des données
+                const cardNumberHash = card.card_number_hash || 'N/A';
+                // Masquer le numéro de carte (affiche les 4 derniers chiffres du HASH)
+                const hiddenCardNumber = cardNumberHash.slice(0, -4).replace(/./g, '*') + cardNumberHash.slice(-4); 
+                
+                const cardType = card.card_type || 'N/A';
+                const holderName = `${card.first_name || 'N/A'} ${card.last_name || 'N/A'}`; // Nom du titulaire via jointure
+                const expirationDate = card.expiration_date ? new Date(card.expiration_date).toLocaleDateString('fr-FR', { month: '2-digit', year: '2-digit' }) : 'N/A';
+                const status = card.status || 'unknown';
+
+                const statusClass = status === 'active' ? 'active' : (status === 'blocked' ? 'blocked' : 'other');
+
+                row.innerHTML = `
+                    <td><span class="card-number-hidden">${hiddenCardNumber}</span></td>
+                    <td>${cardType.charAt(0).toUpperCase() + cardType.slice(1)}</td>
+                    <td>${holderName}</td>
+                    <td>${expirationDate}</td>
+                    <td><span class="status ${statusClass}">${status.charAt(0).toUpperCase() + status.slice(1)}</span></td>
+                    <td>
+                        <button class="btn-action view-details" data-id="${card.id}"><i class="fas fa-info-circle"></i> Détails</button>
+                        <button class="btn-action btn-danger toggle-card-status" data-id="${card.id}" data-status="${status}" ${status === 'blocked' ? 'disabled' : ''}>
+                            <i class="fas fa-ban"></i> ${status === 'blocked' ? 'Bloquée' : 'Bloquer'}
+                        </button>
+                    </td>
+                `;
+                cardsTableBody.appendChild(row);
+            });
+
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', (event) => showCardDetails(event.currentTarget.dataset.id));
+            });
+            document.querySelectorAll('.toggle-card-status').forEach(button => {
+                button.addEventListener('click', (event) => toggleCardStatus(event.currentTarget.dataset.id, event.currentTarget.dataset.status));
+            });
+
+        } catch (error) {
+            console.error('Erreur lors du chargement des cartes :', error);
+            if (!cardsTableBody.innerHTML.includes('Vous devez être connecté') && !cardsTableBody.innerHTML.includes('Session expirée')) {
+                cardsTableBody.innerHTML = '<tr><td colspan="6" class="error-message"><i class="fas fa-exclamation-triangle"></i> Erreur lors du chargement des cartes. Veuillez réessayer.</td></tr>';
+            }
+        }
+    }
+
+    // Fonction pour afficher les détails d'une carte dans une modale
+    async function showCardDetails(cardId) {
+        const modalBodyContent = document.getElementById('modal-body-content');
+        modalBodyContent.innerHTML = '<p class="loading-message"><i class="fas fa-spinner fa-spin"></i> Chargement des détails...</p>';
+        openModal('card-details-modal');
+
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            modalBodyContent.innerHTML = '<p class="error-message">Non autorisé. Veuillez vous connecter.</p>';
+            // window.location.href = 'login.html';
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/cards/${cardId}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            if (!response.ok) {
+                if (response.status === 401) {
+                    modalBodyContent.innerHTML = '<p class="error-message">Session expirée ou non autorisé. Veuillez vous reconnecter.</p>';
+                    localStorage.removeItem('adminToken');
+                    // window.location.href = 'login.html';
+                    return;
+                }
+                throw new Error(`Erreur HTTP: ${response.status}`);
+            }
+            const cardDetails = await response.json();
+
+            const cardNumberHash = cardDetails.card_number_hash || 'N/A';
+            const hiddenCardNumber = cardNumberHash.slice(0, -4).replace(/./g, '*') + cardNumberHash.slice(-4);
+            // Note: cvv_hash n'est pas affiché pour des raisons de sécurité
+            const expirationDate = cardDetails.expiration_date ? new Date(cardDetails.expiration_date).toLocaleDateString('fr-FR', { month: '2-digit', year: '2-digit' }) : 'N/A';
+            // Pas de issue_date dans votre schéma cards
+            const statusDetail = cardDetails.status || 'unknown';
+            const holderNameDetail = `${cardDetails.first_name || 'N/A'} ${cardDetails.last_name || 'N/A'}`;
+
+
+            modalBodyContent.innerHTML = `
+                <p><strong>Numéro de carte:</strong> <span class="card-number-hidden">${hiddenCardNumber}</span></p>
+                <p><strong>Type de carte:</strong> ${(cardDetails.card_type || 'N/A').charAt(0).toUpperCase() + (cardDetails.card_type || 'N/A').slice(1)}</p>
+                <p><strong>Titulaire:</strong> ${holderNameDetail}</p>
+                <p><strong>ID Compte Associé:</strong> ${cardDetails.account_id || 'N/A'}</p>
+                <p><strong>Date d'expiration:</strong> ${expirationDate}</p>
+                <p><strong>Limite de paiement journalière:</strong> ${parseFloat(cardDetails.daily_payment_limit || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</p>
+                <p><strong>Limite de retrait journalière:</strong> ${parseFloat(cardDetails.daily_withdrawal_limit || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</p>
+                <p><strong>Statut:</strong> <span class="status ${statusDetail}">${statusDetail.charAt(0).toUpperCase() + statusDetail.slice(1)}</span></p>
+                <p><strong>Créée le:</strong> ${cardDetails.created_at ? new Date(cardDetails.created_at).toLocaleDateString('fr-FR') : 'N/A'}</p>
+            `;
+        } catch (error) {
+            console.error('Erreur lors de la récupération des détails de la carte :', error);
+            modalBodyContent.innerHTML = '<p class="error-message"><i class="fas fa-exclamation-triangle"></i> Impossible de récupérer les détails de la carte.</p>';
+        }
+    }
+
+    // Fonction pour bloquer/débloquer une carte
+    async function toggleCardStatus(cardId, currentStatus) {
+        if (!confirm(`Voulez-vous vraiment ${currentStatus === 'active' ? 'bloquer' : 'débloquer'} cette carte ?`)) {
+            return;
+        }
+
+        const newStatus = currentStatus === 'active' ? 'blocked' : 'active'; // Simple toggle entre active/blocked
+        const button = document.querySelector(`.toggle-card-status[data-id="${cardId}"]`);
+        if (button) button.disabled = true;
+
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            alert("Non autorisé. Veuillez vous connecter.");
+            if (button) button.disabled = false;
+            // window.location.href = 'login.html';
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/cards/${cardId}/status`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}` 
+                },
+                body: JSON.stringify({ status: newStatus }),
+            });
+
+            if (!response.ok) {
+                if (response.status === 401) {
+                    alert("Session expirée ou non autorisé. Veuillez vous reconnecter.");
+                    localStorage.removeItem('adminToken');
+                    // window.location.href = 'login.html';
+                    return;
+                }
+                const errorData = await response.json();
+                throw new Error(errorData.message || `Erreur HTTP: ${response.status}`);
+            }
+
+            alert(`Carte ${newStatus === 'blocked' ? 'bloquée' : 'débloquée'} avec succès !`);
+            loadCards(); // Recharger les cartes pour mettre à jour la table
+        } catch (error) {
+            console.error(`Erreur lors de la modification du statut de la carte ${cardId}:`, error);
+            alert(`Échec de la modification du statut: ${error.message}`);
+        } finally {
+            if (button) button.disabled = false; 
+        }
+    }
+
+    // Fonction pour émettre une nouvelle carte
+    async function issueNewCard(event) {
+        event.preventDefault(); 
+        const accountId = document.getElementById('new-card-account-id').value;
+        const cardType = document.getElementById('new-card-type').value;
+        // Les limites peuvent être ajoutées au formulaire si vous voulez les rendre modifiables à l'émission
+        // const dailyPaymentLimit = document.getElementById('new-card-payment-limit').value;
+        // const dailyWithdrawalLimit = document.getElementById('new-card-withdrawal-limit').value;
+
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            alert("Non autorisé. Veuillez vous connecter.");
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/cards`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ 
+                    account_id: accountId, 
+                    card_type: cardType,
+                    // daily_payment_limit: dailyPaymentLimit, 
+                    // daily_withdrawal_limit: dailyWithdrawalLimit
+                })
+            });
+
+            if (!response.ok) {
+                 if (response.status === 401) {
+                    alert("Session expirée ou non autorisé. Veuillez vous reconnecter.");
+                    localStorage.removeItem('adminToken');
+                    // window.location.href = 'login.html';
+                    return;
+                }
+                const errorData = await response.json();
+                throw new Error(errorData.message || `Erreur HTTP: ${response.status}`);
+            }
+
+            alert("Carte émise avec succès !");
+            closeModal('add-card-modal');
+            addCardForm.reset(); 
+            loadCards(); 
+        } catch (error) {
+            console.error("Erreur lors de l'émission de la carte :", error);
+            alert(`Échec de l'émission de la carte : ${error.message}`);
+        }
+    }
+
+    // Fonctions de pagination (réutilisées)
+    function updatePaginationControls() {
+        pageInfoSpan.textContent = `Page ${currentPage} sur ${totalPages}`;
+        prevPageBtn.disabled = currentPage === 1;
+        nextPageBtn.disabled = currentPage >= totalPages; 
+    }
+
+    prevPageBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            loadCards();
+        }
+    });
+
+    nextPageBtn.addEventListener('click', () => {
+        if (currentPage < totalPages) {
+            currentPage++;
+            loadCards();
+        }
+    });
+
+    // Écouteurs d'événements pour les filtres et le bouton d'ajout
+    applyFiltersBtn.addEventListener('click', () => {
+        currentPage = 1; 
+        loadCards();
+    });
+
+    searchInput.addEventListener('keypress', (event) => {
+        if (event.key === 'Enter') {
+            currentPage = 1;
+            loadCards();
+        }
+    });
+
+    addCardBtn.addEventListener('click', () => {
+        openModal('add-card-modal');
+    });
+    addCardForm.addEventListener('submit', issueNewCard);
+
+
+    // Gestion des événements de fermeture de la modale
+    document.addEventListener('DOMContentLoaded', () => {
+        loadCards(); // Chargement initial des cartes
+
+        // Modale des détails
+        const detailsModalElement = document.getElementById('card-details-modal');
+        detailsModalElement.querySelector('.close-button').addEventListener('click', () => closeModal(detailsModalElement.id));
+        detailsModalElement.querySelector('#close-modal-btn').addEventListener('click', () => closeModal(detailsModalElement.id));
+
+        // Modale d'ajout
+        const addCardModalElement = document.getElementById('add-card-modal');
+        addCardModalElement.querySelector('.close-button').addEventListener('click', () => closeModal(addCardModalElement.id));
+
+        // Gérer la touche Échap pour la modale ouverte
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && activeModalElement) {
+                closeModal(activeModalElement.id);
+            }
+        });
+    });
+    // --- Fin du code de cards.js intégré ---
+    </script>
+</body>
+</html>

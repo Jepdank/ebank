@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaBank Admin | Tableau de bord</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --lighter: #ffffff;
+            --gray: #94a3b8;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --rounded-sm: 0.5rem;
+            --rounded-md: 1rem;
+            --rounded-lg: 1.5rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Admin */
+        .sidebar {
+            width: 280px;
+            background-color: var(--darker);
+            color: white;
+            padding: 2rem 0;
+            transition: var(--transition);
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 1.75rem;
+            color: var(--primary);
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            color: var(--gray);
+            padding: 0 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--primary);
+        }
+
+        .nav-item i {
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            transition: var(--transition);
+        }
+
+        /* Header Admin */
+        .header {
+            background-color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .admin-badge {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-btn {
+            position: relative;
+            color: var(--gray);
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--error);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Content Admin */
+        .content {
+            padding: 2rem;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: var(--rounded-md);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .stat-card .trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .trend.up {
+            color: var(--success);
+        }
+
+        .trend.down {
+            color: var(--error);
+        }
+
+        .trend.neutral { /* Added for neutral trends */
+            color: var(--gray);
+        }
+
+        /* Recent Activity */
+        .activity-section {
+            background-color: white;
+            border-radius: var(--rounded-md);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+        }
+
+        .view-all {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .activity-list {
+            padding: 0;
+            list-style: none; /* Ensure no bullet points */
+        }
+
+        .activity-item {
+            display: flex;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none; /* No border for the last item */
+        }
+
+        .activity-item:hover {
+            background-color: var(--light);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-details h3 {
+            font-size: 0.9375rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-details p {
+            font-size: 0.8125rem;
+            color: var(--gray);
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-align: right;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-btn {
+            background-color: white;
+            border: none;
+            border-radius: var(--rounded-sm);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .action-btn i {
+            font-size: 1.5rem;
+        }
+
+        .action-btn span {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Messages for loading/error/no data */
+        .loading-message, .no-data-message, .error-message {
+            text-align: center;
+            padding: 1rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .loading-message i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+
+        .error-message {
+            color: var(--error);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                overflow: hidden;
+            }
+            .sidebar-header {
+                padding: 0 1rem 2rem;
+            }
+            .logo span, .nav-title, .nav-item span {
+                display: none;
+            }
+            .nav-item {
+                justify-content: center;
+                padding: 0.75rem;
+            }
+            .main-content {
+                margin-left: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 1rem;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                padding: 1rem 1.5rem;
+            }
+            .admin-stats {
+                grid-template-columns: 1fr; /* Stack columns on small screens */
+            }
+            .quick-actions {
+                grid-template-columns: 1fr; /* Stack actions on small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Admin -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <span>NexaBank Admin</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-title">Menu Principal</p>
+            <a href="dashboard.html" class="nav-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="clients.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="accounts.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Comptes</span>
+            </a>
+            <a href="transactions.html" class="nav-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transactions</span>
+            </a>
+            <a href="cards.html" class="nav-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Cartes</span>
+            </a>
+
+            <p class="nav-title">Administration</p>
+            <!--<a href="reports.html" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Rapports</span>
+            </a>-->
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+            <!--<a href="support.html" class="nav-item">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </a>-->
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <div class="admin-badge">ADMINISTRATEUR</div>
+            
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notification-count">5</span>
+                </button>
+                
+                <div class="user-menu">
+                    <div class="user-avatar" id="admin-initials">AD</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <h1>Tableau de bord Administrateur</h1>
+            <p class="subtitle">Aperçu des activités et statistiques</p>
+
+            <!-- Statistiques -->
+            <div class="admin-stats" id="admin-stats-container">
+                <div class="stat-card">
+                    <h3>Clients actifs</h3>
+                    <div class="value" id="total-clients">...</div>
+                    <div class="trend up" id="clients-trend">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement...
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Transactions aujourd'hui</h3>
+                    <div class="value" id="transactions-today">...</div>
+                    <div class="trend up" id="transactions-trend">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement...
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Dépôts</h3>
+                    <div class="value" id="total-deposits">...</div>
+                    <div class="trend up" id="deposits-trend">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement...
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Alertes de fraude</h3>
+                    <div class="value" id="fraud-alerts">...</div>
+                    <div class="trend down" id="fraud-trend">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions rapides -->
+            <div class="quick-actions">
+                <button class="action-btn" onclick="window.location.href='clients.html'">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Ajouter un client</span>
+                </button>
+                <!--<button class="action-btn" onclick="window.location.href='reports.html'">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Générer un rapport</span>
+                </button>
+                <button class="action-btn" onclick="window.location.href='transactions.html'">
+                    <i class="fas fa-search-dollar"></i>
+                    <span>Audit transactions</span>
+                </button>
+                <button class="action-btn" onclick="alert('Fonctionnalité en développement : Maintenance')">
+                    <i class="fas fa-tools"></i>
+                    <span>Maintenance</span>
+                </button>-->
+            </div>
+
+            <!-- Activité récente -->
+            <div class="activity-section">
+                <div class="section-header">
+                    <h2>Activité récente</h2>
+                    <a href="transactions.html" class="view-all">Voir tout</a>
+                </div>
+                
+                <ul class="activity-list" id="recent-activity-list">
+                    <li class="loading-message">
+                        <i class="fas fa-spinner fa-spin"></i> Chargement de l'activité...
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api/admin'; // Assurez-vous que c'est la bonne URL de base
+
+        // Références aux éléments du DOM pour les statistiques
+        const totalClientsEl = document.getElementById('total-clients');
+        const clientsTrendEl = document.getElementById('clients-trend');
+        const transactionsTodayEl = document.getElementById('transactions-today');
+        const transactionsTrendEl = document.getElementById('transactions-trend');
+        const totalDepositsEl = document.getElementById('total-deposits');
+        const depositsTrendEl = document.getElementById('deposits-trend');
+        const fraudAlertsEl = document.getElementById('fraud-alerts');
+        const fraudTrendEl = document.getElementById('fraud-trend');
+        const notificationCountEl = document.getElementById('notification-count');
+        const adminInitialsEl = document.getElementById('admin-initials');
+
+        // Référence à la liste d'activité récente
+        const recentActivityListEl = document.getElementById('recent-activity-list');
+
+        // --- Fonctions utilitaires ---
+        function formatCurrency(amount, currency = 'EUR') {
+            return parseFloat(amount).toLocaleString('fr-FR', {
+                style: 'currency',
+                currency: currency
+            });
+        }
+
+        function formatPercentage(value) {
+            return `${Math.abs(value).toFixed(1)}%`;
+        }
+
+        function getTimeAgo(dateString) {
+            const now = new Date();
+            const date = new Date(dateString);
+            const seconds = Math.floor((now - date) / 1000);
+
+            let interval = seconds / 31536000;
+            if (interval > 1) return Math.floor(interval) + " ans";
+            interval = seconds / 2592000;
+            if (interval > 1) return Math.floor(interval) + " mois";
+            interval = seconds / 86400;
+            if (interval > 1) return Math.floor(interval) + " jours";
+            interval = seconds / 3600;
+            if (interval > 1) return Math.floor(interval) + "h";
+            interval = seconds / 60;
+            if (interval > 1) return Math.floor(interval) + " min";
+            return "à l'instant";
+        }
+
+        // Fonction pour obtenir le token JWT
+        function getAuthToken() {
+            const token = localStorage.getItem('adminToken'); // Assurez-vous que c'est bien la clé utilisée
+            if (!token) {
+                console.warn("Aucun jeton d'authentification trouvé. Redirection vers la page de connexion.");
+                // Redirigez l'utilisateur vers la page de connexion si le token est manquant
+                // window.location.href = 'login.html'; // Décommentez ceci en production
+                return null;
+            }
+            return token;
+        }
+
+        // Fonction pour gérer les erreurs d'API (par exemple, token expiré)
+        function handleApiError(error, message = "Une erreur est survenue") {
+            console.error(message, error);
+            if (error.message.includes('401') || error.message.includes('403')) {
+                alert("Votre session a expiré ou n'est pas autorisée. Veuillez vous reconnecter.");
+                localStorage.removeItem('adminToken');
+                // window.location.href = 'login.html'; // Décommentez ceci en production
+            } else {
+                alert(`${message} : ${error.message}`);
+            }
+        }
+
+        // --- Fonctions de rendu ---
+        function renderStats(stats) {
+            // Clients actifs
+            totalClientsEl.textContent = stats.totalClients !== undefined ? stats.totalClients.toLocaleString('fr-FR') : 'N/A';
+            const clientsTrendClass = stats.clientsTrend >= 0 ? 'up' : 'down';
+            clientsTrendEl.className = `trend ${clientsTrendClass}`;
+            clientsTrendEl.innerHTML = `<i class="fas fa-arrow-${stats.clientsTrend >= 0 ? 'up' : 'down'}"></i> ${formatPercentage(stats.clientsTrend)} ${stats.clientsTrendPeriod || 'ce mois'}`;
+
+            // Transactions aujourd'hui
+            transactionsTodayEl.textContent = stats.transactionsToday !== undefined ? stats.transactionsToday.toLocaleString('fr-FR') : 'N/A';
+            const transactionsTrendClass = stats.transactionsTrend >= 0 ? 'up' : 'down';
+            transactionsTrendEl.className = `trend ${transactionsTrendClass}`;
+            transactionsTrendEl.innerHTML = `<i class="fas fa-arrow-${stats.transactionsTrend >= 0 ? 'up' : 'down'}"></i> ${formatPercentage(stats.transactionsTrend)} ${stats.transactionsTrendPeriod || 'vs hier'}`;
+
+            // Dépôts
+            totalDepositsEl.textContent = stats.totalDeposits !== undefined ? formatCurrency(stats.totalDeposits, stats.depositsCurrency) : 'N/A';
+            const depositsTrendClass = stats.depositsTrend >= 0 ? 'up' : 'down';
+            depositsTrendEl.className = `trend ${depositsTrendClass}`;
+            depositsTrendEl.innerHTML = `<i class="fas fa-arrow-${stats.depositsTrend >= 0 ? 'up' : 'down'}"></i> ${formatPercentage(stats.depositsTrend)} ${stats.depositsTrendPeriod || 'ce mois'}`;
+
+            // Alertes de fraude
+            fraudAlertsEl.textContent = stats.fraudAlerts !== undefined ? stats.fraudAlerts.toLocaleString('fr-FR') : 'N/A';
+            const fraudTrendClass = stats.fraudTrend >= 0 ? 'up' : 'down'; // La fraude en hausse est une "mauvaise" tendance
+            fraudTrendEl.className = `trend ${fraudTrendClass === 'up' ? 'down' : 'up'}`; // Inverse la flèche pour la fraude
+            fraudTrendEl.innerHTML = `<i class="fas fa-arrow-${fraudTrendClass === 'up' ? 'down' : 'up'}"></i> ${formatPercentage(stats.fraudTrend)} ${stats.fraudTrendPeriod || 'vs mois dernier'}`;
+
+            // Notifications
+            notificationCountEl.textContent = stats.newNotifications !== undefined ? stats.newNotifications : '0';
+        }
+
+        function renderActivity(activities) {
+            recentActivityListEl.innerHTML = ''; // Vider le message de chargement
+
+            if (activities.length === 0) {
+                recentActivityListEl.innerHTML = '<li class="no-data-message">Aucune activité récente.</li>';
+                return;
+            }
+
+            activities.forEach(activity => {
+                const li = document.createElement('li');
+                li.className = 'activity-item';
+
+                // Déterminer l'icône basée sur le type d'activité
+                let iconClass = 'fas fa-info-circle'; // Icône par défaut
+                if (activity.type === 'client_registration') {
+                    iconClass = 'fas fa-user-plus';
+                } else if (activity.type === 'transfer') {
+                    iconClass = 'fas fa-exchange-alt';
+                } else if (activity.type === 'login_attempt') {
+                    iconClass = 'fas fa-shield-alt';
+                } else if (activity.type === 'card_request') {
+                    iconClass = 'fas fa-credit-card';
+                } else if (activity.type === 'deposit') {
+                    iconClass = 'fas fa-money-bill-wave';
+                } else if (activity.type === 'withdrawal') {
+                    iconClass = 'fas fa-money-bill-transfer';
+                }
+
+                li.innerHTML = `
+                    <div class="activity-icon">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h3>${activity.title || 'Activité inconnue'}</h3>
+                        <p>${activity.description || 'Description non disponible'}</p>
+                    </div>
+                    <div class="activity-time">
+                        ${getTimeAgo(activity.timestamp)}
+                    </div>
+                `;
+                recentActivityListEl.appendChild(li);
+            });
+        }
+
+        // --- Fonctions de récupération de données ---
+        async function fetchDashboardStats() {
+            const token = getAuthToken();
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/dashboard/stats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+                const stats = await response.json();
+                renderStats(stats);
+            } catch (error) {
+                handleApiError(error, "Erreur lors du chargement des statistiques du tableau de bord");
+                // Mettre à jour l'UI avec des messages d'erreur si le chargement échoue
+                totalClientsEl.textContent = 'Erreur';
+                transactionsTodayEl.textContent = 'Erreur';
+                totalDepositsEl.textContent = 'Erreur';
+                fraudAlertsEl.textContent = 'Erreur';
+                clientsTrendEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> Erreur`;
+                transactionsTrendEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> Erreur`;
+                depositsTrendEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> Erreur`;
+                fraudTrendEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> Erreur`;
+            }
+        }
+
+        async function fetchRecentActivity() {
+            const token = getAuthToken();
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/dashboard/recent-activity`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+                const activities = await response.json();
+                renderActivity(activities);
+            } catch (error) {
+                handleApiError(error, "Erreur lors du chargement de l'activité récente");
+                recentActivityListEl.innerHTML = '<li class="error-message"><i class="fas fa-exclamation-triangle"></i> Erreur lors du chargement de l\'activité.</li>';
+            }
+        }
+
+        // --- Initialisation au chargement du DOM ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Récupérer le nom de l'admin à partir du token ou du localStorage si disponible
+            const adminData = JSON.parse(localStorage.getItem('adminUser')) || { firstName: 'Admin', lastName: '' };
+            adminInitialsEl.textContent = `${adminData.firstName ? adminData.firstName.charAt(0) : ''}${adminData.lastName ? adminData.lastName.charAt(0) : ''}`.toUpperCase() || 'AD';
+
+            // Charger les données du tableau de bord
+            fetchDashboardStats();
+            fetchRecentActivity();
+
+            // Gestion des notifications (existant)
+            const notificationBtn = document.querySelector('.notification-btn');
+            if (notificationBtn) {
+                notificationBtn.addEventListener('click', () => {
+                    alert(`Vous avez ${notificationCountEl.textContent} nouvelles notifications administratives`);
+                });
+            }
+            
+            // Gestion du menu utilisateur (existant)
+            const userAvatar = document.querySelector('.user-avatar');
+            if (userAvatar) {
+                userAvatar.addEventListener('click', () => {
+                    alert('Menu Admin: Profil, Paramètres, Déconnexion (à implémenter)');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

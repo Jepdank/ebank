@@ -1,0 +1,89 @@
+@import url('dashboard.css');
+
+.main-content {
+  flex: 1;
+  padding: 40px;
+  background-color: #f8f8fb;
+}
+
+.contact-section {
+  display: flex;
+  gap: 50px;
+  margin-top: 20px;
+  max-width: 900px;
+}
+
+.contact-section form {
+  flex: 1;
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.contact-section form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.contact-section form input,
+.contact-section form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.contact-section form input:focus,
+.contact-section form textarea:focus {
+  border-color: #4e8cff;
+  outline: none;
+}
+
+.contact-section form button {
+  width: 100%;
+  background-color: #4e8cff;
+  color: white;
+  font-size: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.contact-section form button:hover {
+  background-color: #3a6edc;
+}
+
+.contact-info {
+  flex: 1;
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  color: #333;
+}
+
+.contact-info h2 {
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  margin: 10px 0;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.contact-info p i {
+  margin-right: 10px;
+  color: #4e8cff;
+}

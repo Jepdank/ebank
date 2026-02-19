@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaBank | Connexion</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --lighter: #ffffff;
+            --gray: #94a3b8;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --rounded-sm: 0.5rem;
+            --rounded-md: 1rem;
+            --rounded-lg: 1.5rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Réinitialisation de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Styles du corps de page */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--lighter);
+            height: 100vh;
+            display: flex;
+            justify-content: center; /* Centrer le conteneur principal */
+            align-items: center; /* Centrer le conteneur principal */
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            max-width: 1200px; /* Limiter la largeur sur les grands écrans */
+            background-color: white; /* Assurer un fond blanc pour le conteneur */
+            box-shadow: var(--shadow-lg); /* Ajouter une ombre au conteneur principal */
+            border-radius: var(--rounded-md); /* Coins arrondis pour le conteneur */
+            overflow: hidden; /* Cacher le débordement des éléments enfants */
+        }
+
+        /* Section Gauche (Image et Texte) */
+        .left-image {
+            flex: 1;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            background-size: cover;
+            position: relative;
+            display: none; /* Masqué par défaut sur mobile, affiché sur grand écran */
+            overflow: hidden;
+        }
+
+        .left-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            opacity: 0.4;
+        }
+
+        .overlay {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .quote {
+            font-size: 1.25rem;
+            max-width: 400px;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .features-list {
+            text-align: left;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        /* Section Droite (Formulaire) */
+        .form-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-color: var(--lighter); /* Fond blanc pour le formulaire */
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem;
+            background-color: white;
+            border-radius: var(--rounded-md);
+            box-shadow: none; /* L'ombre est maintenant sur le .main-container */
+        }
+
+        .form-box h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--darker);
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--rounded-sm);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--rounded-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .message-container {
+            margin-bottom: 1.5rem; 
+            text-align: center;
+            min-height: 20px; 
+        }
+
+        .message {
+            padding: 0.75rem 1rem;
+            border-radius: var(--rounded-sm);
+            font-size: 0.9rem;
+            display: none; 
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .message.error {
+            background-color: #fef2f2;
+            color: var(--error);
+            border: 1px solid #fecaca;
+        }
+
+        .message.success {
+            background-color: #ecfdf5;
+            color: var(--success);
+            border: 1px solid #a7f3d0;
+        }
+
+        /* Connexion Sociale */
+        .social-login {
+            margin: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-login::before,
+        .social-login::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--light-gray);
+        }
+
+        .social-login::before {
+            margin-right: 1rem; 
+        }
+
+        .social-login::after {
+            margin-left: 1rem; 
+        }
+
+        .social-login span {
+            background-color: white; 
+            padding: 0 0.5rem;
+            position: relative;
+            z-index: 1;
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: var(--rounded-sm);
+            border: 1px solid var(--light-gray);
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background-color: var(--light);
+        }
+
+        .social-btn i {
+            font-size: 1.25rem;
+        }
+
+        .google-btn {
+            color: #DB4437;
+        }
+
+        .apple-btn {
+            color: var(--dark);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        /* Responsive */
+        @media (min-width: 992px) {
+            .left-image {
+                display: flex;
+                flex: 1.2; /* Permettre à l'image de prendre un peu plus de place */
+            }
+            .form-container {
+                flex: 0.8; /* Le formulaire prendra moins de place */
+            }
+            .main-container {
+                height: 90vh; /* Ajuster la hauteur du conteneur principal */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-box {
+                padding: 2rem;
+                box-shadow: none;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+
+            .main-container {
+                height: 100%; /* Reprendre la hauteur complète sur les petits écrans */
+                border-radius: 0; /* Pas de coins arrondis sur les bords de l'écran */
+                box-shadow: none; /* Pas d'ombre sur les petits écrans */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="left-image">
+            <div class="overlay">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h1>NexaBank</h1>
+                </div>
+                <p class="quote">Bienvenue dans l'ère de la banque intelligente</p>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <span>Protection avancée de vos données</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bolt feature-icon"></i>
+                        <span>Accès instantané à vos comptes</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-lock feature-icon"></i>
+                        <span>Authentification sécurisée</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-box">
+                <h2>Connectez-vous</h2>
+
+                <div class="message-container">
+                    <div id="login-message" class="message"></div>
+                </div>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" required placeholder="••••••••">
+                        <a href="forgot-password.html" class="forgot-password">Mot de passe oublié ?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </form>
+
+                <div class="social-login">
+                    <span>Ou connectez-vous avec</span>
+                </div>
+
+                <div class="social-buttons">
+                    <button class="social-btn google-btn">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button class="social-btn apple-btn">
+                        <i class="fab fa-apple"></i>
+                    </button>
+                </div>
+
+                <p class="form-footer">
+                    Nouveau sur NexaBank ? <a href="register.html">Créez un compte</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('login-form');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const loginMessage = document.getElementById('login-message'); 
+
+            // --- Configuration ---
+            const API_BASE_URL = 'http://localhost:5000/api'; 
+            // CORRECTION IMPORTANTE CONFIRMÉE : Utilisez un chemin absolu depuis la racine du domaine
+            const DASHBOARD_URL = '/users/dashboard.html'; 
+
+            // --- Helper Functions ---
+            function showMessage(message, type) {
+                loginMessage.textContent = message;
+                loginMessage.className = `message ${type}`; 
+                loginMessage.style.display = 'block';
+                setTimeout(() => {
+                    loginMessage.style.display = 'none';
+                }, 5000);
+            }
+
+            function addShakeAnimation() {
+                form.classList.add('shake');
+                setTimeout(() => form.classList.remove('shake'), 500);
+            }
+
+            // --- Event Listener for Form Submission ---
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault(); 
+
+                loginMessage.style.display = 'none';
+                emailInput.style.borderColor = '';
+                passwordInput.style.borderColor = '';
+
+                const email = emailInput.value.trim();
+                const password = passwordInput.value.trim();
+
+                if (!email || !password) {
+                    showMessage('Veuillez remplir tous les champs.', 'error');
+                    addShakeAnimation();
+                    return;
+                }
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showMessage('Veuillez entrer une adresse e-mail valide.', 'error');
+                    emailInput.style.borderColor = 'var(--error)';
+                    addShakeAnimation();
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/login`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await response.json(); 
+
+                    if (response.ok) { 
+                        const userToken = data.token;
+                        localStorage.setItem('userToken', userToken);
+
+                        try {
+                            const payload = JSON.parse(atob(userToken.split('.')[1]));
+                            localStorage.setItem('userName', payload.firstName || 'Utilisateur');
+                            localStorage.setItem('userLastName', payload.lastName || ''); 
+                        } catch (decodeError) {
+                            console.warn("Could not decode user info from token payload:", decodeError);
+                            localStorage.setItem('userName', 'Utilisateur'); 
+                        }
+
+                        showMessage('Connexion réussie ! Redirection en cours...', 'success');
+                        setTimeout(() => {
+                            window.location.href = DASHBOARD_URL; // Utilise le chemin absolu
+                        }, 1500); 
+                    } else {
+                        const errorMessageText = data.message || 'Email ou mot de passe incorrect.';
+                        showMessage(errorMessageText, 'error');
+                        emailInput.style.borderColor = 'var(--error)';
+                        passwordInput.style.borderColor = 'var(--error)';
+                        addShakeAnimation();
+                    }
+                } catch (error) {
+                    console.error('Erreur de connexion:', error);
+                    showMessage('Erreur de connexion au serveur. Veuillez réessayer plus tard.', 'error');
+                    addShakeAnimation();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

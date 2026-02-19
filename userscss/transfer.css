@@ -1,0 +1,60 @@
+@import url('dashboard.css'); /* Pour réutiliser styles communs */
+
+.main-content {
+  flex: 1;
+  padding: 40px;
+  background-color: #f8f8fb;
+}
+
+.transfer-section {
+  max-width: 500px;
+  background-color: #fff;
+  padding: 30px 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  margin-top: 20px;
+}
+
+.transfer-section form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.transfer-section form input,
+.transfer-section form select,
+.transfer-section form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.transfer-section form input:focus,
+.transfer-section form select:focus,
+.transfer-section form textarea:focus {
+  border-color: #4e8cff;
+  outline: none;
+}
+
+.transfer-section form button {
+  width: 100%;
+  background-color: #4e8cff;
+  color: white;
+  font-size: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.transfer-section form button:hover {
+  background-color: #3a6edc;
+}

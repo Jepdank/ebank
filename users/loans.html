@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaBank | Tableau de Bord</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --dark: #1e293b;
+      --darker: #0f172a;
+      --light: #f8fafc;
+      --lighter: #ffffff;
+      --gray: #94a3b8;
+      --light-gray: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+      --rounded-sm: 0.5rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 1.5rem;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--light);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background-color: var(--darker);
+      color: white;
+      padding: 2rem 0;
+      transition: var(--transition);
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .logo-icon {
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+
+    .sidebar-nav {
+      padding: 1.5rem 0;
+    }
+
+    .nav-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05rem;
+      color: var(--gray);
+      padding: 0 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--primary);
+    }
+
+    .nav-item.active {
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .nav-item i {
+      width: 24px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      transition: var(--transition);
+    }
+
+    /* Header */
+    .header {
+      background-color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .notification-btn, .user-menu {
+      position: relative;
+    }
+
+    .notification-btn {
+      color: var(--gray);
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--error);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Content */
+    .content {
+      padding: 2rem;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: var(--rounded-md);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-banner::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .welcome-banner h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .welcome-banner p {
+      opacity: 0.9;
+      max-width: 600px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray);
+    }
+
+    .card-amount {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+
+    .positive {
+      color: var(--success);
+    }
+
+    .negative {
+      color: var(--error);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .action-btn {
+      background-color: white;
+      border: none;
+      border-radius: var(--rounded-sm);
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-btn:hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .action-btn i {
+      font-size: 1.5rem;
+    }
+
+    .action-btn span {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Transactions */
+    .transactions {
+      background-color: white;
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .transactions-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--light-gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .transactions-header h2 {
+      font-size: 1.25rem;
+    }
+
+    .view-all {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+
+    .transactions-list {
+      padding: 0;
+    }
+
+    .transaction-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--light-gray);
+      transition: var(--transition);
+    }
+
+    .transaction-item:hover {
+      background-color: var(--light);
+    }
+
+    .transaction-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .transaction-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .transaction-details h3 {
+      font-size: 0.9375rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .transaction-details p {
+      font-size: 0.8125rem;
+      color: var(--gray);
+    }
+
+    .transaction-amount {
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 80px;
+        overflow: hidden;
+      }
+      .sidebar-header {
+        padding: 0 1rem 2rem;
+      }
+      .logo span {
+        display: none;
+      }
+      .nav-title, .nav-item span {
+        display: none;
+      }
+      .nav-item {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+      .main-content {
+        margin-left: 80px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .welcome-banner h1 {
+        font-size: 1.5rem;
+      }
+      .card-amount {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .welcome-banner {
+        padding: 1.5rem;
+      }
+      .content {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-university"></i>
+        </div>
+        <span>NexaBank</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-title">Menu Principal</p>
+      <a href="dashboard.html" class="nav-item active">
+        <i class="fas fa-home"></i>
+        <span>Tableau de bord</span>
+      </a>
+      <a href="accounts.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Mes comptes</span>
+      </a>
+      <a href="transfer.html" class="nav-item">
+        <i class="fas fa-exchange-alt"></i>
+        <span>Virements</span>
+      </a>
+      <a href="cards.html" class="nav-item">
+        <i class="fas fa-credit-card"></i>
+        <span>Cartes</span>
+      </a>
+      <a href="loans.html" class="nav-item">
+        <i class="fas fa-hand-holding-usd"></i>
+        <span>Crédits</span>
+      </a>
+
+      <p class="nav-title">Outils</p>
+      <!--<a href="budget.html" class="nav-item">
+        <i class="fas fa-chart-pie"></i>
+        <span>Budget</span>
+      </a>
+      <a href="savings.html" class="nav-item">
+        <i class="fas fa-piggy-bank"></i>
+        <span>Épargne</span>
+      </a>-->
+      <a href="settings.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Paramètres</span>
+      </a>
+    </nav>
+  </aside>
+  
+  <main class="main-content">
+    <header class="header">
+      <div class="search-bar">
+        <input type="text" placeholder="Rechercher...">
+      </div>
+      <div class="header-actions">
+        <button class="notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge">3</span>
+        </button>
+        <div class="user-menu">
+          <div class="user-avatar">JD</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <h1>Mes Crédits</h1>
+        <button class="btn btn-primary">
+          <i class="fas fa-plus"></i> Demander un crédit
+        </button>
+      </div>
+
+      <div class="loans-container">
+      </div>
+
+      <!--<div class="loan-actions">
+          <button class="btn btn-outline">
+            <i class="fas fa-file-invoice"></i> Échéancier
+          </button>
+          <button class="btn btn-outline">
+            <i class="fas fa-euro-sign"></i> Remboursement anticipé
+          </button>
+        </div>
+      </div>-->
+
+      <!-- Simulateur de crédit -->
+      <div class="simulator-card">
+        <h3>Simulateur de crédit</h3>
+        <form class="simulator-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Montant souhaité (€)</label>
+              <input type="number" min="1000" max="1000000" value="50000">
+            </div>
+            <div class="form-group">
+              <label>Durée (années)</label>
+              <input type="number" min="1" max="30" value="10">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Type de crédit</label>
+            <select>
+              <option>Crédit consommation</option>
+              <option>Crédit immobilier</option>
+              <option>Crédit travaux</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-calculator"></i> Simuler
+          </button>
+        </form>
+        <div class="simulator-result">
+          <h4>Résultat de simulation</h4>
+          <div class="result-item">
+            <span>Mensualité estimée</span>
+            <strong id="monthlyPaymentResult"></strong>
+          </div>
+          <div class="result-item">
+            <span>Taux moyen</span>
+            <strong id="interestRateResult"></strong>
+          </div>
+          <div class="result-item">
+            <span>Coût total du crédit</span>
+            <strong id="totalCostResult"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="scheduleModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Échéancier de remboursement</h2>
+        <div class="schedule-details">
+            <p><strong>Crédit :</strong> <span id="scheduleLoanType"></span></p>
+            <p><strong>Montant initial :</strong> <span id="scheduleLoanAmount"></span></p>
+            <p><strong>Taux d'intérêt :</strong> <span id="scheduleInterestRate"></span></p>
+        </div>
+        <div class="schedule-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mois</th>
+                        <th>Date</th>
+                        <th>Mensualité</th>
+                        <th>Capital</th>
+                        <th>Intérêts</th>
+                        <th>Solde restant</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+  </div>
+
+  <style>
+    .loan-card {
+      background: white;
+      border-radius: var(--rounded-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+    }
+
+    .loan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .loan-status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .loan-status.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .loan-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-item small {
+      display: block;
+      color: var(--gray);
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .loan-progress {
+      margin: 2rem 0;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--light-gray);
+      border-radius: 4px;
+    }
+
+    .progress {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .progress-dates {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+
+    .loan-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .simulator-card {
+      background: white;
+      border-radius: var(--rounded-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .simulator-form {
+      margin: 1.5rem 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .simulator-result {
+      background: var(--light);
+      padding: 1.5rem;
+      border-radius: var(--rounded-sm);
+      margin-top: 1.5rem;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .modal {
+      display: none; /* Cache la modale par défaut */
+      position: fixed;
+      z-index: 200;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4); /* Fond semi-transparent */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 15% auto;
+      padding: 2rem;
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-lg);
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+      animation: fadeIn 0.3s;
+    }
+
+    .close-btn {
+      color: var(--gray);
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--light-gray);
+      border-radius: var(--rounded-sm);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Styles spécifiques au tableau de l'échéancier */
+    .schedule-details {
+      margin-bottom: 1.5rem;
+      font-size: 0.9375rem;
+      color: var(--dark);
+    }
+
+    .schedule-details p {
+      margin-bottom: 0.5rem;
+    }
+
+    .schedule-table-container {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid var(--light-gray);
+      border-radius: var(--rounded-sm);
+    }
+
+    .schedule-table-container table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .schedule-table-container th, .schedule-table-container td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--light-gray);
+      font-size: 0.875rem;
+    }
+
+    .schedule-table-container thead th {
+      background-color: var(--light);
+      color: var(--dark);
+      position: sticky;
+      top: 0;
+    }
+
+    .schedule-table-container tbody tr:hover {
+      background-color: var(--lighter);
+    }
+  </style>
+
+  <div id="loanRequestModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Demander un nouveau crédit</h2>
+        <form id="loanRequestForm">
+            <div class="form-group">
+                <label for="loanAmount">Montant souhaité (€)</label>
+                <input type="number" id="loanAmount" min="1000" required>
+            </div>
+            <div class="form-group">
+                <label for="loanTerm">Durée (années)</label>
+                <input type="number" id="loanTerm" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="loanType">Type de crédit</label>
+                <select id="loanType" required>
+                    <option value="Crédit consommation">Crédit consommation</option>
+                    <option value="Crédit immobilier">Crédit immobilier</option>
+                    <option value="Crédit travaux">Crédit travaux</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+        </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const API_BASE_URL = 'http://localhost:5000/api';
+        const userToken = localStorage.getItem('userToken');
+        const userFirstName = localStorage.getItem('userFirstName');
+        const userLastName = localStorage.getItem('userLastName');
+        
+        // Ciblez les éléments HTML
+        const userAvatar = document.querySelector('.user-avatar');
+        const loansContainer = document.querySelector('.loans-container');
+        const simulatorForm = document.querySelector('.simulator-form');
+        const monthlyPaymentResult = document.getElementById('monthlyPaymentResult');
+        const interestRateResult = document.getElementById('interestRateResult');
+        const totalCostResult = document.getElementById('totalCostResult');
+        
+        const loanRequestModal = document.getElementById('loanRequestModal');
+        const requestLoanBtn = document.querySelector('.page-header .btn-primary');
+        const closeBtn = document.querySelector('.close-btn');
+        const loanRequestForm = document.getElementById('loanRequestForm');
+
+        const scheduleModal = document.getElementById('scheduleModal');
+        const scheduleLoanType = document.getElementById('scheduleLoanType');
+        const scheduleLoanAmount = document.getElementById('scheduleLoanAmount');
+        const scheduleInterestRate = document.getElementById('scheduleInterestRate');
+        const scheduleTableBody = document.getElementById('scheduleTableBody');
+
+        // Ajoutez l'écouteur pour fermer la modale
+        const closeScheduleBtn = scheduleModal.querySelector('.close-btn');
+        closeScheduleBtn.addEventListener('click', () => {
+          scheduleModal.style.display = 'none';
+        });
+
+        if (!userToken) {
+            window.location.href = 'login.html';
+            return;
+        }
+
+        if (userFirstName && userLastName) {
+            userAvatar.textContent = `${userFirstName.charAt(0)}${userLastName.charAt(0)}`.toUpperCase();
+        }
+
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(amount);
+        };
+        
+        // Fonction pour afficher les crédits de l'utilisateur
+        const fetchUserLoans = async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/loans`, {
+                    headers: { 'Authorization': `Bearer ${userToken}` }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    loansContainer.innerHTML = '';
+                    if (data.loans.length > 0) {
+                        data.loans.forEach(loan => {
+                            const loanCard = createLoanCard(loan);
+                            loansContainer.appendChild(loanCard);
+                        });
+                    } else {
+                        loansContainer.innerHTML = '<p>Vous n\'avez aucun crédit en cours.</p>';
+                    }
+                } else {
+                    console.error('Erreur lors de la récupération des crédits :', data.message);
+                }
+            } catch (error) {
+                console.error('Erreur réseau lors de la récupération des crédits :', error);
+            }
+        };
+        
+        // Fonction pour créer une carte de crédit dynamique
+        function createLoanCard(loan) {
+            const card = document.createElement('div');
+            card.className = 'loan-card';
+            
+            // Calculer la progression
+            const remainingBalance = parseFloat(loan.balance);
+            const initialAmount = parseFloat(loan.amount);
+            const progress = ((initialAmount - remainingBalance) / initialAmount) * 100;
+
+            card.innerHTML = `
+                <div class="loan-header">
+                    <h3>${loan.loan_type}</h3>
+                    <span class="loan-status active">Actif</span>
+                </div>
+                <div class="loan-details">
+                    <div class="detail-item">
+                        <small>Montant initial</small>
+                        <p>${formatCurrency(loan.amount)}</p>
+                    </div>
+                    <div class="detail-item">
+                        <small>Reste à payer</small>
+                        <p>${formatCurrency(loan.balance)}</p>
+                    </div>
+                    <div class="detail-item">
+                        <small>Taux d'intérêt</small>
+                        <p>${loan.interest_rate}%</p>
+                    </div>
+                </div>
+                <div class="loan-progress">
+                    <div class="progress-info">
+                        <small>Progression du remboursement</small>
+                        <span>${progress.toFixed(0)}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: ${progress}%"></div>
+                    </div>
+                </div>
+                <div class="loan-actions">
+                    <button class="btn btn-outline show-schedule-btn" data-loan-id="${loan.id}">
+                        <i class="fas fa-file-invoice"></i> Échéancier
+                    </button>
+                    <button class="btn btn-outline show-repayment-btn" data-loan-id="${loan.id}">
+                        <i class="fas fa-euro-sign"></i> Remboursement anticipé
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        // Gérer la soumission du formulaire de simulation
+        simulatorForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const amountInput = simulatorForm.querySelector('input[type="number"][min="1000"]');
+            const termInput = simulatorForm.querySelector('input[type="number"][min="1"]');
+            const loanTypeSelect = simulatorForm.querySelector('select');
+            
+            const amount = amountInput.value;
+            const term_years = termInput.value;
+            const loan_type = loanTypeSelect.value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/loans/simulate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount, term_years, loan_type })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    monthlyPaymentResult.textContent = formatCurrency(data.monthly_payment);
+                    interestRateResult.textContent = `${data.interest_rate}%`;
+                    totalCostResult.textContent = formatCurrency(data.total_cost);
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Erreur lors de la simulation :', error);
+                alert('Erreur réseau. Veuillez réessayer.');
+            }
+        });
+        
+        // Gérer les clics sur les boutons d'actions des crédits
+        document.querySelector('.main-content').addEventListener('click', async (e) => {
+            if (e.target.closest('.show-schedule-btn')) {
+                const loanId = e.target.closest('.show-schedule-btn').dataset.loanId;
+                await showLoanSchedule(loanId);
+            } else if (e.target.closest('.show-repayment-btn')) {
+                const loanId = e.target.closest('.show-repayment-btn').dataset.loanId;
+                await showRepaymentModal(loanId);
+            }
+        });
+
+        // Fonction pour afficher l'échéancier (vous devez créer la modale HTML)
+        const showLoanSchedule = async (loanId) => {
+          try {
+           const response = await fetch(`${API_BASE_URL}/loans/${loanId}/schedule`, {
+            headers: { 'Authorization': `Bearer ${userToken}` }
+          });
+          const data = await response.json();
+
+          if (response.ok) {
+            scheduleModal.style.display = 'flex';
+            
+            // Afficher les détails du crédit (vous devrez modifier votre API pour qu'elle renvoie ces infos)
+            // Pour l'instant, on utilise des valeurs statiques
+            // Idéalement, la route d'échéancier devrait retourner aussi les infos du crédit
+            scheduleLoanType.textContent = data.loan.loan_type; 
+            scheduleLoanAmount.textContent = formatCurrency(data.loan.amount);
+            scheduleInterestRate.textContent = `${data.loan.interest_rate}%`;
+
+            scheduleTableBody.innerHTML = '';
+            data.schedule.forEach(payment => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${payment.month}</td>
+                    <td>${new Date(payment.due_date).toLocaleDateString('fr-FR')}</td>
+                    <td>${formatCurrency(payment.monthly_payment)}</td>
+                    <td>${formatCurrency(payment.principal)}</td>
+                    <td>${formatCurrency(payment.interest)}</td>
+                    <td>${formatCurrency(payment.remaining_balance)}</td>
+                `;
+                scheduleTableBody.appendChild(row);
+            });
+          } else {
+            alert(data.message);
+          }
+        } catch (error) {
+          console.error('Erreur lors de la récupération de l\'échéancier :', error);
+          alert('Erreur réseau. Veuillez réessayer.');
+        }
+      };
+
+        // Fonction pour afficher la modale de remboursement anticipé
+        const showRepaymentModal = async (loanId) => {
+            const amount = prompt("Entrez le montant du remboursement anticipé :");
+            if (amount === null || amount.trim() === '' || isNaN(parseFloat(amount))) {
+                return;
+            }
+
+            const source_account_id = prompt("Entrez l'ID du compte source pour le remboursement :");
+            if (source_account_id === null || source_account_id.trim() === '' || isNaN(parseInt(source_account_id))) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/loans/${loanId}/repay`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                    body: JSON.stringify({ amount, source_account_id })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Remboursement anticipé effectué avec succès !');
+                    fetchUserLoans();
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Erreur lors du remboursement anticipé :', error);
+                alert('Erreur réseau. Veuillez réessayer.');
+            }
+        };
+        
+        // Ouvrir la modale de demande de crédit
+        requestLoanBtn.addEventListener('click', () => {
+            loanRequestModal.style.display = 'flex';
+        });
+
+        // Fermer la modale
+        closeBtn.addEventListener('click', () => {
+            loanRequestModal.style.display = 'none';
+        });
+
+        // Fermer la modale si l'utilisateur clique en dehors
+        window.addEventListener('click', (event) => {
+            if (event.target === loanRequestModal) {
+                loanRequestModal.style.display = 'none';
+            }
+        });
+
+        // Gérer la soumission du formulaire de demande de crédit
+        loanRequestForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const amount = document.getElementById('loanAmount').value;
+            const term_years = document.getElementById('loanTerm').value;
+            const loan_type = document.getElementById('loanType').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/loans/request`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                    body: JSON.stringify({ amount, term_years, loan_type })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Votre demande de crédit a été soumise avec succès !');
+                    loanRequestModal.style.display = 'none';
+                    fetchUserLoans();
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Erreur lors de la demande de crédit :', error);
+                alert('Erreur réseau. Veuillez réessayer.');
+            }
+        });
+
+        // Exécuter la fonction pour récupérer les crédits au chargement de la page
+        fetchUserLoans();
+    });
+  </script>
+</body>
+</html>

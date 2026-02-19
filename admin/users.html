@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Nexabank - Utilisateurs</title>
+  <link rel="stylesheet" href="/admincss/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div id="sidebar"></div>
+
+    <main class="main-content">
+      <header>
+        <h1>Gestion des utilisateurs</h1>
+      </header>
+
+      <section class="content-section">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#101</td>
+              <td>Jean Dupont</td>
+              <td>jean.dupont@example.com</td>
+              <td>Actif</td>
+              <td>
+                <button class="btn-edit">Modifier</button>
+                <button class="btn-delete">Supprimer</button>
+              </td>
+            </tr>
+            <tr>
+              <td>#102</td>
+              <td>Sophie Martin</td>
+              <td>sophie.martin@example.com</td>
+              <td>Inactif</td>
+              <td>
+                <button class="btn-edit">Modifier</button>
+                <button class="btn-delete">Supprimer</button>
+              </td>
+            </tr>
+            <!-- Ajoute d'autres lignes ici -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    fetch("sidebar.html?nocache=" + Date.now())
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebar").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

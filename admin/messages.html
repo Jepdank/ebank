@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Nexabank - Messages</title>
+  <link rel="stylesheet" href="/admincss/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div id="sidebar"></div>
+
+    <main class="main-content">
+      <header>
+        <h1>Messages reçus</h1>
+      </header>
+
+      <section class="content-section">
+        <div class="message-card">
+          <h3>Jean Dupont</h3>
+          <p><strong>Email :</strong> jean.dupont@example.com</p>
+          <p><strong>Message :</strong> Bonjour, je voudrais des informations sur mon compte épargne.</p>
+          <p class="message-date">01/06/2025</p>
+        </div>
+
+        <div class="message-card">
+          <h3>Claire Durand</h3>
+          <p><strong>Email :</strong> claire.durand@example.com</p>
+          <p><strong>Message :</strong> Je n’arrive pas à effectuer un virement, pouvez-vous m’aider ?</p>
+          <p class="message-date">30/05/2025</p>
+        </div>
+
+        <!-- Ajouter d'autres messages ici -->
+      </section>
+    </main>
+  </div>
+
+  <script>
+    fetch("sidebar.html?nocache=" + Date.now())
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebar").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

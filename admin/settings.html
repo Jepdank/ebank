@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Nexabank - Paramètres</title>
+  <link rel="stylesheet" href="/admincss/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div id="sidebar"></div>
+
+    <main class="main-content">
+      <header>
+        <h1>Paramètres</h1>
+      </header>
+
+      <section class="content-section">
+        <form class="settings-form">
+          <h2>Modifier le mot de passe</h2>
+          <label for="current-password">Mot de passe actuel</label>
+          <input type="password" id="current-password" name="current-password" required>
+
+          <label for="new-password">Nouveau mot de passe</label>
+          <input type="password" id="new-password" name="new-password" required>
+
+          <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+          <input type="password" id="confirm-password" name="confirm-password" required>
+
+          <button type="submit">Mettre à jour</button>
+        </form>
+
+        <div class="settings-options">
+          <h2>Autres paramètres</h2>
+          <label>
+            <input type="checkbox" checked />
+            Recevoir les notifications par email
+          </label>
+          <label>
+            <input type="checkbox" />
+            Activer le mode sombre (prochainement)
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    fetch("sidebar.html?nocache=" + Date.now())
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("sidebar").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

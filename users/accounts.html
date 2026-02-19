@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaBank | Mes Comptes</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --dark: #1e293b;
+      --darker: #0f172a;
+      --light: #f8fafc;
+      --lighter: #ffffff;
+      --gray: #94a3b8;
+      --light-gray: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+      --rounded-sm: 0.5rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 1.5rem;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--light);
+      display: flex;
+      min-height: 100vh; /* S'assure que le body prend au moins toute la hauteur de la fenêtre */
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background-color: var(--darker);
+      color: white;
+      padding: 2rem 0;
+      transition: var(--transition);
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+      overflow-y: auto; /* Permet le défilement si le contenu de la sidebar est trop long */
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .logo-icon {
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+
+    .sidebar-nav {
+      padding: 1.5rem 0;
+    }
+
+    .nav-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05rem;
+      color: var(--gray);
+      padding: 0 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--primary);
+    }
+
+    .nav-item.active {
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .nav-item i {
+      width: 24px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 280px; /* Laisse de la place pour la sidebar */
+      transition: var(--transition);
+      display: flex; /* Utilisation de flexbox pour le contenu principal */
+      flex-direction: column; /* Organiser les éléments en colonne */
+      min-height: 100vh; /* S'assure que le main-content prend au moins toute la hauteur */
+    }
+
+    /* Header */
+    .header {
+      background-color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .notification-btn, .user-menu {
+      position: relative;
+    }
+
+    .notification-btn {
+      color: var(--gray);
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--error);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Content */
+    .content {
+      padding: 2rem;
+      flex-grow: 1; /* Permet au contenu de prendre l'espace vertical disponible */
+      max-width: 1200px; /* Limite la largeur maximale du contenu */
+      width: 100%; /* Assure qu'il prend 100% de la largeur disponible jusqu'à max-width */
+      margin: 0 auto; /* Centre le contenu horizontalement */
+      display: flex;
+      flex-direction: column;
+      gap: 2rem; /* Espace entre les sections (page-header, account-cards, chart-container) */
+    }
+
+    /* Additional styles for the accounts section */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0; /* Géré par le gap du .content */
+    }
+
+    .account-cards {
+      display: grid;
+      /* Utilise minmax pour que les cartes puissent rétrécir et grandir */
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 0; /* Géré par le gap du .content */
+    }
+
+    .account-card {
+      background: white;
+      border-radius: var(--rounded-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border-top: 4px solid var(--primary);
+      display: flex; /* Utilisation de flexbox pour l'intérieur de la carte */
+      flex-direction: column;
+      justify-content: space-between; /* Pour pousser le footer en bas */
+    }
+
+    .account-card.success {
+      border-top-color: var(--success);
+    }
+
+    .account-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .account-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center; /* Centrer verticalement icône et actions */
+      margin-bottom: 1.5rem;
+    }
+
+    .account-header i {
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+
+    .account-card.success .account-header i {
+      color: var(--success);
+    }
+
+    .account-actions button {
+      background: none;
+      border: none;
+      color: var(--gray);
+      cursor: pointer;
+      margin-left: 0.5rem;
+      font-size: 1rem; /* Assurez-vous que les icônes des boutons sont lisibles */
+    }
+    .account-actions button:hover {
+        color: var(--dark);
+    }
+
+    .account-details h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .account-number {
+      color: var(--gray);
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      word-break: break-all; /* Empêche le débordement sur les petits écrans */
+    }
+
+    .account-balance {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 1rem 0;
+    }
+
+    .interest-rate {
+      color: var(--success);
+      font-weight: 500;
+      margin-top: -0.5rem; /* Ajuster l'espacement si nécessaire */
+      margin-bottom: 1rem; /* Espacement avant le footer */
+    }
+
+    .account-footer {
+      margin-top: auto; /* Pousse le footer vers le bas de la carte */
+    }
+
+    .account-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chart-container {
+      background: white;
+      padding: 1.5rem;
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-sm);
+      display: flex; /* Utilisation de flexbox pour l'intérieur du conteneur du graphique */
+      flex-direction: column; /* Titre en haut, puis le graphique et la légende */
+    }
+
+    .chart-container h2 {
+        margin-bottom: 1.5rem; /* Espace sous le titre */
+        text-align: center; /* Centrer le titre */
+    }
+
+    .pie-chart {
+      display: flex;
+      flex-direction: column; /* Empile le graphique et la légende sur les petits écrans par défaut */
+      align-items: center; /* Centre horizontalement */
+      gap: 1.5rem; /* Espace entre le graphique et la légende */
+      margin-top: 0; /* Géré par le padding du chart-container */
+      flex-wrap: wrap; /* Permet aux éléments de passer à la ligne */
+    }
+
+    @media (min-width: 768px) { /* Pour les écrans plus larges, mettez le graphique et la légende côte à côte */
+        .pie-chart {
+            flex-direction: row; /* Côte à côte */
+            justify-content: center; /* Centrer les deux éléments */
+            align-items: flex-start; /* Aligner en haut si la légende est plus longue */
+        }
+    }
+
+    /* Le canvas de Chart.js sera directement dans .pie-chart */
+    #accountsPieChart {
+        max-width: 250px; /* Taille maximale pour le graphique */
+        max-height: 250px; /* Taille maximale pour le graphique */
+        width: 100%; /* S'assure qu'il est réactif */
+        height: auto; /* S'assure qu'il est réactif */
+    }
+
+    .chart-legend {
+        display: flex;
+        flex-direction: column; /* Les éléments de la légende s'empilent */
+        gap: 0.75rem; /* Espace entre les éléments de la légende */
+        padding: 1rem; /* Ajout d'un peu de padding */
+        background-color: var(--light); /* Fond léger pour la légende */
+        border-radius: var(--rounded-sm);
+    }
+
+    .chart-legend div {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0; /* Géré par le gap du .chart-legend */
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .color-box { /* Classe générique pour les petites boîtes de couleur dans la légende */
+      display: inline-block;
+      width: 16px; /* Taille un peu plus grande */
+      height: 16px;
+      border-radius: 4px; /* Un peu plus carré que 50% */
+      margin-right: 0.75rem;
+      flex-shrink: 0; /* Empêche la boîte de rétrécir */
+    }
+
+    /* Styles pour la modale */
+    .modal {
+        display: none; /* Masqué par défaut */
+        position: fixed; /* Reste en place */
+        z-index: 200; /* Se superpose à tout le reste */
+        left: 0;
+        top: 0;
+        width: 100%; /* Pleine largeur */
+        height: 100%; /* Pleine hauteur */
+        overflow: auto; /* Permet le défilement si nécessaire */
+        background-color: rgba(0,0,0,0.4); /* Fond semi-transparent noir */
+        display: flex; /* Utiliser flex pour centrer le contenu */
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background-color: var(--lighter);
+        margin: auto; /* Supprimer pour utiliser flexbox */
+        padding: 2.5rem;
+        border-radius: var(--rounded-md);
+        box-shadow: var(--shadow-lg);
+        width: 90%;
+        max-width: 500px;
+        position: relative;
+        transform: translateY(0); /* Animation d'entrée */
+        animation: fadeInScale 0.3s ease-out forwards;
+    }
+
+    /* Animation pour la modale */
+    @keyframes fadeInScale {
+        from {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .close-button {
+        color: var(--gray);
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+        font-size: 2rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .close-button:hover,
+    .close-button:focus {
+        color: var(--dark);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .modal-content h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+        text-align: center;
+    }
+
+    /* Réutiliser les styles de formulaire existants */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--light-gray);
+        border-radius: var(--rounded-sm);
+        font-size: 1rem;
+        color: var(--dark);
+        background-color: var(--light);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px var(--primary-light);
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--rounded-sm);
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background-color: var(--primary);
+        color: white;
+        border: 1px solid var(--primary);
+        width: 100%; /* Bouton prend toute la largeur dans la modale */
+        justify-content: center;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--primary-dark);
+        border-color: var(--primary-dark);
+    }
+
+    .alert {
+        padding: 1rem;
+        border-radius: var(--rounded-sm);
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        display: none; /* Masqué par défaut */
+        text-align: center;
+    }
+
+    .alert.error {
+        background-color: #fef2f2;
+        color: #ef4444;
+        border: 1px solid #fecaca;
+    }
+
+    .alert.success {
+        background-color: #ecfdf5;
+        color: #10b981;
+        border: 1px solid #a7f3d0;
+    }
+
+    /* --- Responsive adjustments --- */
+    @media (max-width: 768px) {
+        .sidebar {
+            width: 0; /* Cacher la sidebar sur les petits écrans */
+            overflow: hidden;
+            /* Ajoutez un bouton pour l'ouvrir si vous le souhaitez */
+        }
+
+        .main-content {
+            margin-left: 0; /* Le contenu principal prend toute la largeur */
+        }
+
+        .header {
+            padding: 1rem; /* Réduire le padding de l'en-tête */
+        }
+
+        .content {
+            padding: 1rem; /* Réduire le padding général du contenu */
+        }
+
+        .account-cards {
+            grid-template-columns: 1fr; /* Une seule colonne pour les cartes sur mobile */
+        }
+
+        .pie-chart {
+            flex-direction: column; /* Empile le graphique et la légende sur les petits écrans */
+            align-items: center;
+        }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-university"></i>
+        </div>
+        <span>NexaBank</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-title">Menu Principal</p>
+      <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Tableau de bord</span>
+      </a>
+      <a href="accounts.html" class="nav-item active">
+        <i class="fas fa-wallet"></i>
+        <span>Mes comptes</span>
+      </a>
+      <a href="transfer.html" class="nav-item">
+        <i class="fas fa-exchange-alt"></i>
+        <span>Virements</span>
+      </a>
+      <a href="cards.html" class="nav-item">
+        <i class="fas fa-credit-card"></i>
+        <span>Cartes</span>
+      </a>
+      <a href="loans.html" class="nav-item">
+        <i class="fas fa-hand-holding-usd"></i>
+        <span>Crédits</span>
+      </a>
+
+      <p class="nav-title">Outils</p>
+      <!--<a href="budget.html" class="nav-item">
+        <i class="fas fa-chart-pie"></i>
+        <span>Budget</span>
+      </a>
+      <a href="savings.html" class="nav-item">
+        <i class="fas fa-piggy-bank"></i>
+        <span>Épargne</span>
+      </a>-->
+      <a href="settings.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Paramètres</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="header">
+      <div class="search-bar">
+        <input type="text" placeholder="Rechercher...">
+      </div>
+      <div class="header-actions">
+        <button class="notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge">3</span>
+        </button>
+        <div class="user-menu">
+          <div class="user-avatar" id="user-avatar-initials">JD</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <h1>Mes Comptes</h1>
+        <button class="btn btn-primary" id="openNewAccountBtn">
+          <i class="fas fa-plus"></i> Ouvrir un nouveau compte
+        </button>
+      </div>
+
+      <div id="page-alert-message" class="alert"></div>
+
+      <div class="account-cards" id="account-cards-container">
+        <p id="no-accounts-message" style="display: none; text-align: center; color: var(--gray);">Vous n'avez pas encore de comptes. Cliquez sur "Ouvrir un nouveau compte" pour commencer.</p>
+      </div>
+
+      <div class="chart-container">
+        <h2>Répartition de vos fonds</h2>
+        <div class="pie-chart">
+          <canvas id="accountsPieChart" width="200" height="200"></canvas>
+          <div class="chart-legend" id="chart-legend-container">
+            </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="openAccountModal" class="modal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <h2>Ouvrir un nouveau compte</h2>
+      <div id="modal-alert-message" class="alert"></div>
+
+      <form id="openAccountForm">
+        <div class="form-group">
+          <label for="accountType">Type de compte</label>
+          <select id="accountType" name="accountType" required>
+            <option value="">Sélectionnez un type de compte</option>
+            <option value="Courant">Compte Courant</option>
+            <option value="Épargne">Compte Épargne</option>
+            <option value="Joint">Compte Joint</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="currency">Devise</label>
+          <select id="currency" name="currency" required>
+            <option value="EUR">Euro (€)</option>
+            <option value="USD">Dollar Américain ($)</option>
+            <option value="XOF">Franc CFA UEMOA (XOF)</option>
+            <option value="XAF">Franc CFA CEMAC (XAF)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-plus-circle"></i> Créer le compte
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const API_BASE_URL = 'http://localhost:5000/api';
+        const userToken = localStorage.getItem('userToken');
+
+        const userAvatarInitials = document.getElementById('user-avatar-initials');
+        const accountCardsContainer = document.getElementById('account-cards-container');
+        const noAccountsMessage = document.getElementById('no-accounts-message');
+        const chartLegendContainer = document.getElementById('chart-legend-container');
+        const accountsPieChartCtx = document.getElementById('accountsPieChart').getContext('2d');
+        let accountsPieChart; 
+
+        const openNewAccountBtn = document.getElementById('openNewAccountBtn');
+        const openAccountModal = document.getElementById('openAccountModal');
+        const closeButton = document.querySelector('.close-button');
+        const openAccountForm = document.getElementById('openAccountForm');
+        const modalAlertMessage = document.getElementById('modal-alert-message');
+
+        const pageAlertMessage = document.getElementById('page-alert-message');
+
+        function checkAuth() {
+            if (!userToken) {
+                alert("Vous n'êtes pas authentifié. Veuillez vous connecter.");
+                window.location.href = "login.html";
+                return false;
+            }
+            return true;
+        }
+
+        function getUserInfoFromToken(token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                return {
+                    firstName: payload.firstName || 'Utilisateur',
+                    lastName: payload.lastName || ''
+                };
+            } catch (e) {
+                console.error("Erreur de décodage du token :", e);
+                return { firstName: 'Utilisateur', lastName: '' };
+            }
+        }
+
+        function updateUserInfo(firstName, lastName) {
+            userAvatarInitials.textContent = `${firstName.charAt(0)}${lastName.charAt(0) || ''}`.toUpperCase();
+        }
+
+        function displayPageAlert(message, type) {
+            pageAlertMessage.textContent = message;
+            pageAlertMessage.className = `alert ${type}`;
+            pageAlertMessage.style.display = 'block';
+            setTimeout(() => {
+                pageAlertMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        function displayModalAlert(message, type) {
+            modalAlertMessage.textContent = message;
+            modalAlertMessage.className = `alert ${type}`;
+            modalAlertMessage.style.display = 'block';
+        }
+
+        const formatCurrency = (amount, currency) => {
+            const numericAmount = parseFloat(amount) || 0;
+            return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency }).format(numericAmount);
+        };
+        
+        async function fetchAndDisplayAccounts() {
+            if (!checkAuth()) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/accounts`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${userToken}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    const accounts = data.accounts;
+                    accountCardsContainer.innerHTML = '';
+
+                    if (accounts.length === 0) {
+                        noAccountsMessage.style.display = 'block';
+                        chartLegendContainer.innerHTML = '';
+                        if (accountsPieChart) accountsPieChart.destroy();
+                        accountsPieChartCtx.clearRect(0, 0, accountsPieChartCtx.canvas.width, accountsPieChartCtx.canvas.height);
+                        return;
+                    } else {
+                        noAccountsMessage.style.display = 'none';
+                    }
+
+                    let totalBalance = 0;
+                    const chartData = {
+                        labels: [],
+                        datasets: [{
+                            data: [],
+                            backgroundColor: [],
+                            hoverOffset: 4
+                        }]
+                    };
+                    const legendHtml = [];
+
+                    accounts.forEach(account => {
+                        const accountCard = document.createElement('div');
+                        accountCard.classList.add('account-card', account.cardClass);
+                        
+                        const balanceValue = parseFloat(account.balance) || 0;
+                        const formattedBalance = formatCurrency(balanceValue, account.currency);
+                        
+                        accountCard.innerHTML = `
+                            <div class="account-header">
+                                <i class="${account.iconClass}"></i>
+                                <div class="account-actions">
+                                    <button title="Effectuer un virement"><i class="fas fa-exchange-alt"></i></button>
+                                    <button title="Plus d'options"><i class="fas fa-ellipsis-v"></i></button>
+                                </div>
+                            </div>
+                            <div class="account-details">
+                                <h3>${account.accountType}</h3>
+                                <div class="account-number-container">
+                                    <p>
+                                        <span class="account-number-display">${account.accountNumber}</span>
+                                        <button class="copy-btn">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </p>
+                                </div>
+                                <p class="account-balance">${formattedBalance}</p>
+                                ${account.interestRate ? `<p class="interest-rate">Taux: ${account.interestRate}%</p>` : ''}
+                            </div>
+                            <div class="account-footer">
+                                <a href="#"><i class="fas fa-history"></i> Historique</a>
+                            </div>
+                        `;
+                        accountCardsContainer.appendChild(accountCard);
+
+                        const copyBtn = accountCard.querySelector('.copy-btn');
+                        const accountNumberSpan = accountCard.querySelector('.account-number-display');
+
+                        copyBtn.addEventListener('click', async () => {
+                            try {
+                                await navigator.clipboard.writeText(accountNumberSpan.textContent);
+                                alert('Numéro de compte copié !');
+                            } catch (err) {
+                                console.error('Erreur de copie:', err);
+                                alert('Erreur lors de la copie du numéro de compte.');
+                            }
+                        });
+                        
+                        const rawBalance = balanceValue;
+                        totalBalance += rawBalance;
+                        chartData.labels.push(account.accountType);
+                        chartData.datasets[0].data.push(rawBalance);
+
+                        let color;
+                        if (account.cardClass === 'primary') {
+                            color = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+                        } else if (account.cardClass === 'success') {
+                            color = getComputedStyle(document.documentElement).getPropertyValue('--success').trim();
+                        } else {
+                            color = '#ccc';
+                        }
+                        chartData.datasets[0].backgroundColor.push(color);
+
+                        legendHtml.push(`
+                            <div>
+                                <span style="background-color: ${color};" class="color-box"></span>
+                                ${account.accountType}: ${formattedBalance}
+                            </div>
+                        `);
+                    });
+
+                    updatePieChart(chartData);
+                    chartLegendContainer.innerHTML = legendHtml.join('');
+
+                } else {
+                    console.error('Erreur lors de la récupération des comptes:', data.message);
+                    displayPageAlert("Impossible de charger vos comptes. " + (data.message || "Erreur inconnue."), "error");
+                }
+            } catch (error) {
+                console.error('Erreur réseau lors de la récupération des comptes:', error);
+                displayPageAlert("Erreur de connexion au serveur. Veuillez réessayer plus tard.", "error");
+            }
+        }
+
+        function updatePieChart(data) {
+            if (accountsPieChart) {
+                accountsPieChart.destroy();
+            }
+            accountsPieChart = new Chart(accountsPieChartCtx, {
+                type: 'pie',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    if (label) {
+                                        const value = context.parsed;
+                                        const total = context.dataset.data.reduce((acc, current) => acc + current, 0);
+                                        const percentage = ((value / total) * 100).toFixed(2);
+                                        return `${label}: ${new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(value)} (${percentage}%)`;
+                                    }
+                                    return null;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        openNewAccountBtn.addEventListener('click', () => {
+            openAccountModal.style.display = 'flex';
+            modalAlertMessage.style.display = 'none';
+            openAccountForm.reset();
+        });
+
+        closeButton.addEventListener('click', () => {
+            openAccountModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target == openAccountModal) {
+                openAccountModal.style.display = 'none';
+            }
+        });
+
+        openAccountForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            if (!checkAuth()) return;
+
+            const accountType = document.getElementById('accountType').value;
+            const currency = document.getElementById('currency').value;
+
+            if (!accountType || !currency) {
+                displayModalAlert("Veuillez sélectionner un type de compte et une devise.", "error");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/accounts`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${userToken}`
+                    },
+                    body: JSON.stringify({ accountType, currency })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayModalAlert(data.message, "success");
+                    await fetchAndDisplayAccounts();
+                    setTimeout(() => {
+                        openAccountModal.style.display = 'none';
+                    }, 2000);
+                } else {
+                    displayModalAlert(data.message || "Erreur lors de la création du compte.", "error");
+                }
+            } catch (error) {
+                console.error('Erreur réseau lors de la création du compte :', error);
+                displayModalAlert("Erreur de connexion au serveur. Veuillez réessayer plus tard.", "error");
+            }
+        });
+
+        if (checkAuth()) {
+            const userInfo = getUserInfoFromToken(userToken);
+            updateUserInfo(userInfo.firstName, userInfo.lastName);
+            fetchAndDisplayAccounts();
+        }
+    });
+</script>
+</body>
+</html>

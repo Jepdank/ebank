@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaBank | Tableau de Bord</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --dark: #1e293b;
+      --darker: #0f172a;
+      --light: #f8fafc;
+      --lighter: #ffffff;
+      --gray: #94a3b8;
+      --light-gray: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+      --rounded-sm: 0.5rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 1.5rem;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--light);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background-color: var(--darker);
+      color: white;
+      padding: 2rem 0;
+      transition: var(--transition);
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .logo-icon {
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+
+    .sidebar-nav {
+      padding: 1.5rem 0;
+    }
+
+    .nav-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05rem;
+      color: var(--gray);
+      padding: 0 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--primary);
+    }
+
+    .nav-item.active {
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .nav-item i {
+      width: 24px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      transition: var(--transition);
+    }
+
+    /* Header */
+    .header {
+      background-color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .notification-btn, .user-menu {
+      position: relative;
+    }
+
+    .notification-btn {
+      color: var(--gray);
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--error);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Content */
+    .content {
+      padding: 2rem;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: var(--rounded-md);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-banner::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .welcome-banner h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .welcome-banner p {
+      opacity: 0.9;
+      max-width: 600px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray);
+    }
+
+    .card-amount {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+
+    .positive {
+      color: var(--success);
+    }
+
+    .negative {
+      color: var(--error);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .action-btn {
+      background-color: white;
+      border: none;
+      border-radius: var(--rounded-sm);
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-btn:hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .action-btn i {
+      font-size: 1.5rem;
+    }
+
+    .action-btn span {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Transactions */
+    .transactions {
+      background-color: white;
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .transactions-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--light-gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .transactions-header h2 {
+      font-size: 1.25rem;
+    }
+
+    .view-all {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+
+    .transactions-list {
+      padding: 0;
+    }
+
+    .transaction-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--light-gray);
+      transition: var(--transition);
+    }
+
+    .transaction-item:hover {
+      background-color: var(--light);
+    }
+
+    .transaction-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .transaction-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .transaction-details h3 {
+      font-size: 0.9375rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .transaction-details p {
+      font-size: 0.8125rem;
+      color: var(--gray);
+    }
+
+    .transaction-amount {
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 80px;
+        overflow: hidden;
+      }
+      .sidebar-header {
+        padding: 0 1rem 2rem;
+      }
+      .logo span {
+        display: none;
+      }
+      .nav-title, .nav-item span {
+        display: none;
+      }
+      .nav-item {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+      .main-content {
+        margin-left: 80px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .welcome-banner h1 {
+        font-size: 1.5rem;
+      }
+      .card-amount {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .welcome-banner {
+        padding: 1.5rem;
+      }
+      .content {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-university"></i>
+        </div>
+        <span>NexaBank</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-title">Menu Principal</p>
+      <a href="dashboard.html" class="nav-item active">
+        <i class="fas fa-home"></i>
+        <span>Tableau de bord</span>
+      </a>
+      <a href="accounts.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Mes comptes</span>
+      </a>
+      <a href="transfer.html" class="nav-item">
+        <i class="fas fa-exchange-alt"></i>
+        <span>Virements</span>
+      </a>
+      <a href="cards.html" class="nav-item">
+        <i class="fas fa-credit-card"></i>
+        <span>Cartes</span>
+      </a>
+      <a href="loans.html" class="nav-item">
+        <i class="fas fa-hand-holding-usd"></i>
+        <span>Crédits</span>
+      </a>
+
+      <p class="nav-title">Outils</p>
+      <!--<a href="budget.html" class="nav-item">
+        <i class="fas fa-chart-pie"></i>
+        <span>Budget</span>
+      </a>
+      <a href="savings.html" class="nav-item">
+        <i class="fas fa-piggy-bank"></i>
+        <span>Épargne</span>
+      </a>-->
+      <a href="settings.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Paramètres</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="header">
+       <div class="search-bar">
+        <input type="text" placeholder="Rechercher...">
+      </div>
+      <div class="header-actions">
+        <button class="notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge">3</span>
+        </button>
+        <div class="user-menu">
+          
+          <a href="profile.html">
+            <div class="user-avatar">JD</div> 
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <h1>Bonjour, Olakèmi</h1>
+        <p>Voici un résumé de votre activité financière</p>
+      </div>
+
+      <!-- Accounts Summary -->
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Compte Courant</h3>
+            <i class="fas fa-wallet" style="color: var(--primary);"></i>
+          </div>
+          <p class="card-amount">12 450,00 €</p>
+          <div class="card-footer">
+            <i class="fas fa-arrow-up positive"></i>
+            <span>+ 1 250,00 € ce mois</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Livret A</h3>
+            <i class="fas fa-piggy-bank" style="color: var(--success);"></i>
+          </div>
+          <p class="card-amount">8 720,50 €</p>
+          <div class="card-footer">
+            <i class="fas fa-arrow-up positive"></i>
+            <span>+ 45,20 € d'intérêts</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Dépenses mensuelles</h3>
+            <i class="fas fa-shopping-cart" style="color: var(--error);"></i>
+          </div>
+          <p class="card-amount">1 845,30 €</p>
+          <div class="card-footer">
+            <i class="fas fa-arrow-down negative"></i>
+            <span>- 12% vs dernier mois</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <!--<div class="quick-actions">
+        <button class="action-btn">
+          <i class="fas fa-paper-plane"></i>
+          <span>Virement</span>
+        </button>
+        <button class="action-btn">
+          <i class="fas fa-qrcode"></i>
+          <span>Payer</span>
+        </button>
+        <button class="action-btn">
+          <i class="fas fa-plus"></i>
+          <span>Dépôt</span>
+        </button>
+        <button class="action-btn">
+          <i class="fas fa-exchange-alt"></i>
+          <span>Échanger</span>
+        </button>
+        <button class="action-btn">
+          <i class="fas fa-chart-line"></i>
+          <span>Statistiques</span>
+        </button>
+      </div>-->
+
+      <!-- Recent Transactions -->
+      <div class="transactions">
+        <div class="transactions-header">
+          <h2>Dernières transactions</h2>
+          <a href="transactions.html" class="view-all">Voir tout</a>
+        </div>
+        <ul class="transactions-list">
+          <li class="transaction-item">
+            <div class="transaction-info">
+              <div class="transaction-icon">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <div class="transaction-details">
+                <h3>Amazon Marketplace</h3>
+                <p>Aujourd'hui • 14:32</p>
+              </div>
+            </div>
+            <div class="transaction-amount negative">- 89,99 €</div>
+          </li>
+          <li class="transaction-item">
+            <div class="transaction-info">
+              <div class="transaction-icon">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <div class="transaction-details">
+                <h3>Le Petit Bistrot</h3>
+                <p>Hier • 20:15</p>
+              </div>
+            </div>
+            <div class="transaction-amount negative">- 42,50 €</div>
+          </li>
+          <li class="transaction-item">
+            <div class="transaction-info">
+              <div class="transaction-icon">
+                <i class="fas fa-wallet"></i>
+              </div>
+              <div class="transaction-details">
+                <h3>Virement reçu</h3>
+                <p>Hier • 09:45 • Sophie M.</p>
+              </div>
+            </div>
+            <div class="transaction-amount positive">+ 250,00 €</div>
+          </li>
+          <li class="transaction-item">
+            <div class="transaction-info">
+              <div class="transaction-icon">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div class="transaction-details">
+                <h3>Abonnement mobile</h3>
+                <p>15 juin • 08:00</p>
+              </div>
+            </div>
+            <div class="transaction-amount negative">- 19,99 €</div>
+          </li>
+          <li class="transaction-item">
+            <div class="transaction-info">
+              <div class="transaction-icon">
+                <i class="fas fa-home"></i>
+              </div>
+              <div class="transaction-details">
+                <h3>Loyer</h3>
+                <p>5 juin • 00:01</p>
+              </div>
+            </div>
+            <div class="transaction-amount negative">- 750,00 €</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Simuler le chargement des données
+      setTimeout(() => {
+        // Animation des cartes
+        document.querySelectorAll('.card').forEach((card, index) => {
+          card.style.animation = `fadeIn 0.5s ease ${index * 0.1}s forwards`;
+          card.style.opacity = '0';
+        });
+        
+        // Gestion des notifications
+        const notificationBtn = document.querySelector('.notification-btn');
+        notificationBtn.addEventListener('click', () => {
+          alert('Vous avez 3 nouvelles notifications');
+        });
+        
+        // Gestion du menu utilisateur
+        const userAvatar = document.querySelector('.user-avatar');
+        userAvatar.addEventListener('click', () => {
+          alert('Menu utilisateur: Profil, Paramètres, Déconnexion');
+        });
+      }, 500);
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const API_BASE_URL = 'http://localhost:5000/api';
+        const userToken = localStorage.getItem('userToken');
+        const userFirstName = localStorage.getItem('userFirstName');
+        const userLastName = localStorage.getItem('userLastName');
+
+        // 1. Vérification de l'authentification
+        if (!userToken) {
+            alert('Vous devez être connecté pour accéder à cette page.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        // 2. Fonctions utilitaires
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(amount);
+        };
+
+        const checkAuth = async (response) => {
+            if (response.status === 401 || response.status === 403) {
+                alert('Session expirée. Veuillez vous reconnecter.');
+                localStorage.removeItem('userToken');
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        };
+
+        // 3. Rendre dynamiques les informations de l'utilisateur
+        const userAvatar = document.querySelector('.user-avatar');
+        if (userFirstName && userLastName) {
+            document.querySelector('.welcome-banner h1').textContent = `Bonjour, ${userFirstName}`;
+            userAvatar.textContent = `${userFirstName.charAt(0)}${userLastName.charAt(0)}`.toUpperCase();
+        } else {
+            document.querySelector('.welcome-banner h1').textContent = 'Bonjour !';
+            userAvatar.textContent = 'US'; // User
+        }
+
+        // 4. Charger les comptes de l'utilisateur et les afficher
+        const fetchAccounts = async () => {
+            const cardsGrid = document.querySelector('.cards-grid');
+            cardsGrid.innerHTML = ''; // Nettoyer le contenu existant
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/accounts`, {
+                    headers: { 'Authorization': `Bearer ${userToken}` }
+                });
+                if (!await checkAuth(response)) return;
+
+                const { accounts } = await response.json();
+                if (accounts.length === 0) {
+                    cardsGrid.innerHTML = `<p style="text-align: center; width: 100%;">Vous n'avez pas encore de comptes.</p>`;
+                    return;
+                }
+                
+                // Afficher chaque compte
+                accounts.forEach(account => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="card-header">
+                            <h3 class="card-title">${account.accountType}</h3>
+                            <i class="fas fa-wallet" style="color: var(--primary);"></i>
+                        </div>
+                        <p class="card-amount">${formatCurrency(account.balance)}</p>
+                        <div class="card-footer">
+                            <span>Compte n°: ${account.accountNumber}</span>
+                        </div>
+                    `;
+                    cardsGrid.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Erreur lors du chargement des comptes:', error);
+                cardsGrid.innerHTML = `<p style="color: var(--error); text-align: center; width: 100%;">Erreur de connexion. Veuillez réessayer.</p>`;
+            }
+        };
+
+        // 5. Charger les dernières transactions et les afficher
+        const fetchTransactions = async () => {
+            const transactionsList = document.querySelector('.transactions-list');
+            transactionsList.innerHTML = ''; // Nettoyer le contenu existant
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/transactions/latest`, {
+                    headers: { 'Authorization': `Bearer ${userToken}` }
+                });
+                if (!await checkAuth(response)) return;
+
+                const { transactions } = await response.json();
+                if (transactions.length === 0) {
+                    transactionsList.innerHTML = `<li class="transaction-item" style="justify-content: center; color: var(--gray);">Aucune transaction récente.</li>`;
+                    return;
+                }
+
+                // Afficher chaque transaction
+                transactions.forEach(transaction => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'transaction-item';
+
+                    const isPositive = transaction.amount >= 0;
+                    const amountClass = isPositive ? 'positive' : 'negative';
+                    const sign = isPositive ? '+' : '-';
+                    const formattedAmount = formatCurrency(Math.abs(transaction.amount));
+
+                    let icon;
+                    switch (transaction.category) {
+                        case 'restaurant': icon = 'fas fa-utensils'; break;
+                        case 'shopping': icon = 'fas fa-shopping-bag'; break;
+                        case 'transport': icon = 'fas fa-car'; break;
+                        case 'virement': icon = isPositive ? 'fas fa-exchange-alt' : 'fas fa-paper-plane'; break;
+                        default: icon = 'fas fa-wallet';
+                    }
+
+                    listItem.innerHTML = `
+                        <div class="transaction-info">
+                            <div class="transaction-icon" style="color: var(--primary);">
+                                <i class="${icon}"></i>
+                            </div>
+                            <div class="transaction-details">
+                                <h3>${transaction.description}</h3>
+                                <p>${new Date(transaction.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>
+                            </div>
+                        </div>
+                        <div class="transaction-amount ${amountClass}">${sign} ${formattedAmount}</div>
+                    `;
+                    transactionsList.appendChild(listItem);
+                });
+
+            } catch (error) {
+                console.error('Erreur lors du chargement des transactions:', error);
+                transactionsList.innerHTML = `<li style="color: var(--error); text-align: center; padding: 1rem;">Erreur de connexion. Veuillez réessayer.</li>`;
+            }
+        };
+
+        // 6. Lancement des fonctions au chargement de la page
+        fetchAccounts();
+        fetchTransactions();
+    });
+</script>
+</body>
+</html>

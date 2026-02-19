@@ -1,0 +1,131 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body, html {
+  font-family: 'Segoe UI', sans-serif;
+  height: 100%;
+  background-color: #f0f2f5;
+}
+
+/* Layout */
+.main-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Left image section */
+.left-image {
+  flex: 1;
+  background-image: url('https://source.unsplash.com/featured/?banking,finance');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: none;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 25, 47, 0.7);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 32px;
+}
+.logo-icon i {
+  font-size: 40px;
+}
+.quote {
+  font-size: 18px;
+  margin-top: 20px;
+  max-width: 300px;
+  font-style: italic;
+}
+
+/* Right form section */
+.form-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  padding: 40px;
+  animation: fadeIn 1s ease-out;
+}
+.form-box {
+  width: 100%;
+  max-width: 400px;
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.form-box h2 {
+  margin-bottom: 25px;
+  color: #0f2027;
+}
+.form-box label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+.form-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  background-color: #0f2027;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.form-box button:hover {
+  background-color: #203a43;
+}
+.link-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+.link-text a {
+  color: #0f2027;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.animate-slide {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .left-image {
+    display: block;
+  }
+}

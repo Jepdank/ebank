@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaBank | Création de compte</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Votre CSS existant */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --dark: #1e293b;
+      --darker: #0f172a;
+      --light: #f8fafc;
+      --lighter: #ffffff;
+      --gray: #94a3b8;
+      --light-gray: #e2e8f0;
+      --success: #10b981;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+      --rounded-sm: 0.5rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 1.5rem;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--lighter);
+      height: 100vh;
+      display: flex;
+    }
+
+    .main-container {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Left Section */
+    .left-image {
+      flex: 1;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      background-size: cover;
+      position: relative;
+      display: none;
+      overflow: hidden;
+    }
+
+    .left-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+      opacity: 0.4;
+    }
+
+    .overlay {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      color: white;
+      z-index: 2;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .logo-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .quote {
+      font-size: 1.25rem;
+      max-width: 400px;
+      margin-bottom: 3rem;
+      opacity: 0.9;
+    }
+
+    .features-list {
+      text-align: left;
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-icon {
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    /* Right Section */
+    .form-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background-color: var(--lighter);
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .form-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 2.5rem;
+      background-color: white;
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-box h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      color: var(--darker);
+      text-align: center;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1px solid var(--light-gray);
+      border-radius: var(--rounded-sm);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: var(--rounded-sm);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+
+    .form-footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Password Strength */
+    .password-strength {
+      height: 4px;
+      background-color: var(--light-gray);
+      border-radius: 2px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+
+    .strength-meter {
+      height: 100%;
+      width: 0;
+      background-color: var(--gray);
+      transition: width 0.3s ease;
+    }
+
+    /* Terms Checkbox */
+    .terms-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .terms-group input {
+      margin-top: 0.25rem;
+    }
+
+    .terms-group label {
+      font-size: 0.875rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .terms-group a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Message styles */
+    .message {
+      padding: 10px 15px;
+      margin-bottom: 1rem;
+      border-radius: var(--rounded-sm);
+      font-weight: 500;
+      text-align: center;
+    }
+    .message.success {
+      background-color: #d1fae5; /* green-100 */
+      color: #065f46; /* green-800 */
+      border: 1px solid #34d399; /* green-400 */
+    }
+    .message.error {
+      background-color: #fee2e2; /* red-100 */
+      color: #991b1b; /* red-800 */
+      border: 1px solid #f87171; /* red-400 */
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (min-width: 992px) {
+      .left-image {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-box {
+        padding: 2rem;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <div class="left-image">
+      <div class="overlay">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-university"></i>
+          </div>
+          <h1>NexaBank</h1>
+        </div>
+        <p class="quote">Rejoignez la révolution bancaire numérique</p>
+        
+        <div class="features-list">
+          <div class="feature-item">
+            <i class="fas fa-check-circle feature-icon"></i>
+            <span>Ouverture de compte en 5 minutes</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle feature-icon"></i>
+            <span>Sécurité bancaire de niveau militaire</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle feature-icon"></i>
+            <span>Gestion 100% mobile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-container">
+      <div class="form-box">
+        <h2>Créez votre compte</h2>
+        <div id="form-messages" class="message" style="display: none;"></div>
+
+        <form id="register-form" action="#" method="post">
+          <div class="input-group">
+            <label for="fullname">Nom complet</label>
+            <input type="text" id="fullname" name="fullname" required placeholder="Jean Dupont">
+          </div>
+          
+          <div class="input-group">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" required placeholder="votre@email.com">
+          </div>
+          
+          <div class="input-group">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" required placeholder="••••••••">
+            <div class="password-strength">
+              <div class="strength-meter" id="strength-meter"></div>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label for="confirm-password">Confirmez le mot de passe</label>
+            <input type="password" id="confirm-password" name="confirm-password" required placeholder="••••••••">
+          </div>
+          
+          <div class="terms-group">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">
+              J'accepte les <a href="#">conditions générales</a> et la <a href="#">politique de confidentialité</a> de NexaBank
+            </label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" id="submit-button">
+            <i class="fas fa-user-plus"></i> Créer mon compte
+          </button>
+        </form>
+        
+        <p class="form-footer">
+          Déjà membre ? <a href="login.html">Connectez-vous</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('register-form');
+      const fullnameInput = document.getElementById('fullname');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const confirmPasswordInput = document.getElementById('confirm-password');
+      const termsCheckbox = document.getElementById('terms');
+      const strengthMeter = document.getElementById('strength-meter');
+      const formMessages = document.getElementById('form-messages');
+      const submitButton = document.getElementById('submit-button');
+
+      const API_BASE_URL = 'http://localhost:5000/api'; // Votre URL de base de l'API
+
+      // Fonction pour afficher les messages
+      function displayMessage(message, type) {
+        formMessages.textContent = message;
+        formMessages.className = `message ${type}`;
+        formMessages.style.display = 'block';
+      }
+
+      // Fonction pour masquer les messages
+      function hideMessage() {
+        formMessages.style.display = 'none';
+        formMessages.textContent = '';
+      }
+      
+      // Password strength indicator
+      passwordInput.addEventListener('input', () => {
+        const strength = calculatePasswordStrength(passwordInput.value);
+        updateStrengthMeter(strength);
+      });
+      
+      // Form submission
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideMessage(); // Masquer les messages précédents
+
+        submitButton.disabled = true; // Désactiver le bouton lors de la soumission
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Création en cours...'; // Afficher un spinner
+
+        // Validations côté client
+        if (passwordInput.value !== confirmPasswordInput.value) {
+          displayMessage("Les mots de passe ne correspondent pas.", "error");
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<i class="fas fa-user-plus"></i> Créer mon compte';
+          return;
+        }
+        
+        if (!termsCheckbox.checked) {
+          displayMessage("Veuillez accepter les conditions générales.", "error");
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<i class="fas fa-user-plus"></i> Créer mon compte';
+          return;
+        }
+
+        const userData = {
+            fullname: fullnameInput.value,
+            email: emailInput.value,
+            password: passwordInput.value,
+            confirm_password: confirmPasswordInput.value,
+            terms: termsCheckbox.checked
+        };
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/register`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(userData)
+            });
+
+            const data = await response.json();
+
+            if (response.ok) { // Statut 2xx
+                displayMessage(data.message || "Compte créé avec succès !", "success");
+                // Sauvegarder le token si fourni et rediriger
+                if (data.token) {
+                    localStorage.setItem('userToken', data.token); // Ou 'adminToken' si c'est un compte admin
+                }
+                // Réinitialiser le formulaire après un court délai pour que l'utilisateur voie le message
+                setTimeout(() => {
+                    form.reset();
+                    updateStrengthMeter(0); // Réinitialiser la barre de force
+                    window.location.href = "/users/dashboard.html"; // Rediriger vers le tableau de bord
+                }, 1500); // Redirection après 1.5 secondes
+            } else { // Statut 4xx ou 5xx
+                displayMessage(data.message || "Une erreur est survenue lors de la création du compte.", "error");
+            }
+        } catch (error) {
+            console.error('Erreur réseau ou du serveur:', error);
+            displayMessage("Impossible de se connecter au serveur. Veuillez réessayer plus tard.", "error");
+        } finally {
+            submitButton.disabled = false; // Réactiver le bouton
+            submitButton.innerHTML = '<i class="fas fa-user-plus"></i> Créer mon compte'; // Restaurer le texte du bouton
+        }
+      });
+      
+      function calculatePasswordStrength(password) {
+        let strength = 0;
+        
+        // Length check
+        if (password.length >= 8) strength += 1;
+        if (password.length >= 12) strength += 1;
+        
+        // Character variety
+        if (/[A-Z]/.test(password)) strength += 1;
+        if (/[0-9]/.test(password)) strength += 1;
+        if (/[^A-Za-z0-9]/.test(password)) strength += 1; // Caractères spéciaux
+        
+        return Math.min(strength, 5); // Max 5 niveaux de force
+      }
+      
+      function updateStrengthMeter(strength) {
+        const colors = ['#ef4444', '#f59e0b', '#f59e0b', '#10b981', '#10b981']; // Red, Orange, Orange, Green, Green
+        const width = (strength / 5) * 100;
+        
+        strengthMeter.style.width = `${width}%`;
+        strengthMeter.style.backgroundColor = colors[strength - 1] || colors[0];
+      }
+    });
+  </script>
+</body>
+</html>

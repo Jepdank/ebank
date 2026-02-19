@@ -1,0 +1,583 @@
+/* Variables CSS */
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --dark: #1e293b;
+    --darker: #0f172a;
+    --light: #f8fafc;
+    --lighter: #ffffff;
+    --gray: #94a3b8;
+    --light-gray: #e2e8f0;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --rounded-sm: 0.5rem;
+    --rounded-md: 1rem;
+    --rounded-lg: 1.5rem;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+    background-color: var(--light);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Admin */
+.sidebar {
+    width: 280px;
+    background-color: var(--darker);
+    color: white;
+    padding: 2rem 0;
+    transition: var(--transition);
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+    overflow-y: auto; /* Permet le défilement si le contenu est long */
+}
+
+.sidebar-header {
+    padding: 0 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.logo-icon {
+    font-size: 1.75rem;
+    color: var(--primary);
+}
+
+.sidebar-nav {
+    padding: 1.5rem 0;
+}
+
+.nav-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: var(--gray);
+    padding: 0 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    color: var(--gray);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.nav-item:hover, .nav-item.active {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left: 3px solid var(--primary);
+}
+
+.nav-item i {
+    width: 24px;
+    text-align: center;
+}
+
+/* Main Content Wrapper */
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-left: 280px; /* Offset for fixed sidebar */
+    transition: var(--transition);
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    padding: 0; /* Remove padding here, use it in .content */
+}
+
+/* Header Admin (for the main content area) */
+.main-header {
+    background-color: var(--lighter); /* white */
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.main-header h1 {
+    font-size: 1.75rem;
+    color: var(--dark);
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--rounded-sm);
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none; /* For anchor tags that act as buttons */
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--lighter);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--gray);
+    color: var(--lighter);
+}
+
+.btn-secondary:hover {
+    background-color: #7f92a9; /* slightly darker gray */
+}
+
+.btn-outline {
+    background: none;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-light);
+}
+
+.btn-danger {
+    background-color: var(--error);
+    color: var(--lighter);
+}
+
+.btn-danger:hover {
+    background-color: #d13838;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Content Section (used instead of .content) */
+.content-section {
+    padding: 2rem;
+    background-color: var(--light);
+}
+
+/* Filters and Search */
+.filters-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    background-color: var(--lighter);
+    padding: 1.5rem;
+    border-radius: var(--rounded-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.filters-container input[type="text"],
+.filters-container select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--rounded-sm);
+    font-size: 0.95rem;
+    flex: 1;
+    min-width: 200px;
+    background-color: var(--lighter);
+    color: var(--dark);
+}
+
+.filters-container select {
+    appearance: none; /* Remove default arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1em;
+}
+
+/* Table */
+.table-responsive {
+    overflow-x: auto;
+    background-color: var(--lighter);
+    border-radius: var(--rounded-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 2rem;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    min-width: 700px;
+}
+
+.styled-table thead {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.styled-table th, .styled-table td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.styled-table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.styled-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.styled-table tbody tr:hover {
+    background-color: #f0f4f8; /* A very light blue-gray for hover */
+}
+
+/* Status Badges */
+.status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: capitalize;
+}
+
+.status.active {
+    background-color: var(--success);
+    color: white;
+}
+
+.status.blocked {
+    background-color: var(--error);
+    color: white;
+}
+
+.status.closed {
+    background-color: var(--gray);
+    color: white;
+}
+
+/* Action Buttons within table */
+.btn-action {
+    background: none;
+    border: 1px solid var(--light-gray);
+    color: var(--dark);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--rounded-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.85rem;
+    margin-right: 0.5rem; /* Space between buttons */
+}
+
+.btn-action:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: var(--primary-light);
+}
+
+.btn-action i {
+    margin-right: 0.25rem;
+}
+
+/* Pagination Controls */
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    background-color: var(--lighter);
+    border-radius: var(--rounded-md);
+    box-shadow: var(--shadow-sm);
+    margin-top: 2rem; /* Ajout d'une marge supérieure */
+}
+
+.btn-pagination {
+    background-color: var(--primary);
+    color: var(--lighter);
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--rounded-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-pagination:hover:not(:disabled) {
+    background-color: var(--primary-dark);
+}
+
+.btn-pagination:disabled {
+    background-color: var(--light-gray);
+    color: var(--gray);
+    cursor: not-allowed;
+}
+
+#page-info {
+    font-weight: 500;
+    color: var(--dark);
+    font-size: 1rem;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.5); /* Black w/ opacity */
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.modal-content {
+    background-color: var(--lighter);
+    padding: 2rem;
+    border-radius: var(--rounded-md);
+    box-shadow: var(--shadow-lg);
+    width: 90%;
+    max-width: 550px;
+    position: relative;
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+    color: var(--dark);
+}
+
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}
+
+.close-button {
+    color: var(--gray);
+    font-size: 2rem;
+    font-weight: bold;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--dark);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--light-gray);
+    padding-bottom: 1rem;
+}
+
+/* Styles spécifiques au formulaire à l'intérieur des modales */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--rounded-sm);
+    font-size: 1rem;
+    color: var(--dark);
+    background-color: var(--light);
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); /* Utilise la variable --primary */
+}
+
+/* Styles pour les paragraphes de détails dans la modale */
+#modal-body-content p {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline; /* Alignement pour les longues valeurs */
+}
+
+#modal-body-content strong {
+    color: var(--darker);
+    min-width: 150px; /* Assure un alignement pour les labels */
+    text-align: left;
+}
+
+.modal-actions {
+    margin-top: 2rem;
+    text-align: right;
+    display: flex; /* Utilise flexbox pour aligner les boutons */
+    justify-content: flex-end; /* Aligne les boutons à droite */
+    gap: 1rem; /* Espace entre les boutons */
+}
+
+/* Messages for loading/error/no data */
+.loading-message, .no-data-message, .error-message {
+    text-align: center;
+    padding: 2rem;
+    color: var(--gray);
+    font-size: 1.1rem;
+    width: 100%; /* S'assure qu'ils prennent toute la largeur dans la table */
+}
+
+.loading-message i {
+    margin-right: 0.5rem;
+    color: var(--primary);
+}
+
+.error-message {
+    color: var(--error);
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 80px;
+        overflow: hidden;
+    }
+    .sidebar-header {
+        padding: 0 1rem 2rem;
+    }
+    .logo span, .nav-title, .nav-item span {
+        display: none;
+    }
+    .nav-item {
+        justify-content: center;
+        padding: 0.75rem;
+    }
+    .dashboard-container {
+        margin-left: 80px;
+    }
+    .main-header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Empêcher le défilement du body quand une modale est ouverte */
+body.modal-open {
+    overflow: hidden;
+    padding-right: 17px; /* Évite un saut de contenu si la barre de défilement disparaît */
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+    }
+    .main-header h1 {
+        margin-bottom: 0.5rem;
+    }
+    .content-section {
+        padding: 1.5rem;
+    }
+    .filters-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filters-container input[type="text"],
+    .filters-container select,
+    .filters-container .btn {
+        width: 100%;
+        min-width: unset;
+    }
+    .styled-table th, .styled-table td {
+        padding: 0.75rem 1rem;
+    }
+    .modal-content {
+        padding: 1.5rem;
+    }
+    .close-button {
+        font-size: 1.8rem;
+        top: 0.75rem;
+        right: 1rem;
+    }
+}
+
+/* Petits ajustements pour la pagination sur mobile */
+@media (max-width: 500px) {
+    .pagination-controls {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .btn-pagination {
+        width: 80%; /* Pour une meilleure cliquabilité sur mobile */
+        justify-content: center;
+    }
+}

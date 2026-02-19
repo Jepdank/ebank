@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaBank | Mes Cartes</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --dark: #1e293b;
+      --darker: #0f172a;
+      --light: #f8fafc;
+      --lighter: #ffffff;
+      --gray: #94a3b8;
+      --light-gray: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+      --rounded-sm: 0.5rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 1.5rem;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      /* Ajout des variables pour la modale */
+      --card-bg: var(--lighter);
+      --border-color: var(--light-gray);
+      --heading-color: var(--darker);
+      --text-color: var(--dark);
+      --text-color-light: var(--gray);
+      --input-bg: var(--light);
+      --primary-rgb: 37, 99, 235;
+      --success-rgb: 16, 185, 129;
+      --danger-rgb: 239, 68, 68;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--light);
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 280px;
+      background-color: var(--darker);
+      color: white;
+      padding: 2rem 0;
+      transition: var(--transition);
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+      overflow-y: auto; /* Ajout pour le défilement si le contenu est long */
+    }
+    .sidebar-header {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .logo-icon {
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+    .sidebar-nav {
+      padding: 1.5rem 0;
+    }
+    .nav-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05rem;
+      color: var(--gray);
+      padding: 0 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .nav-item:hover, .nav-item.active {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--primary);
+    }
+    .nav-item.active {
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+    .nav-item i {
+      width: 24px;
+      text-align: center;
+    }
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      transition: var(--transition);
+    }
+    .header {
+      background-color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .notification-btn, .user-menu {
+      position: relative;
+    }
+    .notification-btn {
+      color: var(--gray);
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--error);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .content {
+      padding: 2rem;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .page-header h1 {
+      font-size: 1.75rem;
+      color: var(--darker);
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--rounded-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .card-item {
+      background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+      border-radius: var(--rounded-md);
+      padding: 1.5rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+    .card-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-item.virtual {
+      background: linear-gradient(135deg, #9C27B0 0%, #6A1B9A 100%);
+    }
+    .card-item::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .card-header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .card-actions button {
+      background: none;
+      border: none;
+      color: white;
+      margin-left: 0.5rem;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      opacity: 0.8;
+    }
+    .card-actions button:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    .card-details {
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .card-number {
+      font-size: 1.25rem;
+      letter-spacing: 0.1rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .card-type-text {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      opacity: 0.8;
+    }
+    .card-limits {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 1rem;
+      border-radius: var(--rounded-sm);
+      margin-top: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .limit-item {
+        margin-bottom: 0.5rem;
+    }
+    .limit-item:last-child {
+        margin-bottom: 0;
+    }
+    .limit-item small {
+      display: block;
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-bottom: 0.25rem;
+    }
+    .card-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+    .card-transactions {
+      background-color: white;
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+    .card-transactions h2 {
+      font-size: 1.25rem;
+      color: var(--darker);
+      margin-bottom: 1rem;
+    }
+    .transaction-filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .form-select {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--light-gray);
+      border-radius: var(--rounded-sm);
+      background-color: white;
+      font-size: 0.9375rem;
+      color: var(--dark);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 16px 12px;
+    }
+    .transactions-list {
+      border-top: 1px solid var(--light-gray);
+      padding-top: 1rem;
+    }
+    .transaction-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed var(--light-gray);
+      transition: background-color 0.2s ease;
+    }
+    .transaction-item:last-child {
+      border-bottom: none;
+    }
+    .transaction-item:hover {
+      background-color: var(--light-gray);
+    }
+    .transaction-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .transaction-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+    .transaction-details h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+      color: var(--dark);
+    }
+    .transaction-details p {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+    .transaction-amount {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .transaction-amount.positive {
+      color: var(--success);
+    }
+    .transaction-amount.negative {
+      color: var(--error);
+    }
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 80px;
+        overflow: hidden;
+      }
+      .sidebar-header {
+        padding: 0 1rem 2rem;
+      }
+      .logo span {
+        display: none;
+      }
+      .nav-title, .nav-item span {
+        display: none;
+      }
+      .nav-item {
+        justify-content: center;
+        padding: 0.75rem;
+      }
+      .main-content {
+        margin-left: 80px;
+      }
+    }
+    @media (max-width: 768px) {
+      .welcome-banner h1 {
+        font-size: 1.5rem;
+      }
+      .card-amount {
+        font-size: 1.5rem;
+      }
+      .transaction-filters {
+        flex-direction: column;
+      }
+      .form-select {
+        width: 100%;
+      }
+    }
+    @media (max-width: 576px) {
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .welcome-banner {
+        padding: 1.5rem;
+      }
+      .content {
+        padding: 1rem;
+      }
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    /* Modale de demande de carte */
+    .modal-request-card {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.3s ease-out;
+      position: relative;
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-content .close-button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 28px;
+      color: var(--text-color-light);
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      transition: color 0.2s ease-in-out;
+    }
+
+    .modal-content .close-button:hover {
+      color: var(--error);
+    }
+
+    .modal-content h2 {
+      color: var(--heading-color);
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      color: var(--text-color);
+      margin-bottom: 8px;
+    }
+
+    .form-group select,
+    .form-group input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--input-bg);
+      color: var(--text-color);
+      font-size: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group select:focus,
+    .form-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2);
+      outline: none;
+    }
+    
+    .form-actions {
+      margin-top: 25px;
+      text-align: right;
+    }
+    
+    .modal-alert-message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 500;
+      text-align: center;
+      animation: slideDown 0.3s ease-out;
+    }
+    
+    .modal-alert-message.success {
+      background-color: rgba(var(--success-rgb), 0.2);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+    
+    .modal-alert-message.error {
+      background-color: rgba(var(--danger-rgb), 0.2);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-university"></i>
+        </div>
+        <span>NexaBank</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="nav-title">Menu Principal</p>
+      <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Tableau de bord</span>
+      </a>
+      <a href="accounts.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Mes comptes</span>
+      </a>
+      <a href="transfer.html" class="nav-item">
+        <i class="fas fa-exchange-alt"></i>
+        <span>Virements</span>
+      </a>
+      <a href="cards.html" class="nav-item active">
+        <i class="fas fa-credit-card"></i>
+        <span>Cartes</span>
+      </a>
+      <a href="loans.html" class="nav-item">
+        <i class="fas fa-hand-holding-usd"></i>
+        <span>Crédits</span>
+      </a>
+      <p class="nav-title">Outils</p>
+      <!--<a href="budget.html" class="nav-item">
+        <i class="fas fa-chart-pie"></i>
+        <span>Budget</span>
+      </a>
+      <a href="savings.html" class="nav-item">
+        <i class="fas fa-piggy-bank"></i>
+        <span>Épargne</span>
+      </a>-->
+      <a href="settings.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Paramètres</span>
+      </a>
+    </nav>
+  </aside>
+  <main class="main-content">
+    <header class="header">
+      <div class="search-bar">
+        <input type="text" placeholder="Rechercher...">
+      </div>
+      <div class="header-actions">
+        <button class="notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge">3</span>
+        </button>
+        <div class="user-menu">
+          <div class="user-avatar" id="user-avatar">JD</div>
+        </div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="page-header">
+        <h1>Mes Cartes Bancaires</h1>
+        <button class="btn btn-primary" id="requestCardBtn">
+          <i class="fas fa-plus"></i> Demander une carte
+        </button>
+      </div>
+      <div class="cards-grid" id="cardsGrid">
+        <p id="noCardsMessage" style="display: none; text-align: center; color: var(--gray);">Vous n'avez pas encore de cartes. Demandez-en une !</p>
+      </div>
+      <div class="card-transactions">
+        <h2>Opérations récentes</h2>
+        <div class="transaction-filters">
+          <select class="form-select" id="cardTransactionFilter">
+            <option value="">Toutes les cartes</option>
+          </select>
+          <select class="form-select">
+            <option>30 derniers jours</option>
+            <option>7 derniers jours</option>
+            <option>Ce mois-ci</option>
+          </select>
+        </div>
+        <div class="transactions-list" id="transactionsList">
+          <p style="text-align: center; color: var(--gray);">Aucune transaction récente pour vos cartes.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <div id="requestCardModal" class="modal-request-card">
+    <div class="modal-content">
+      <button id="closeCardModalBtn" class="close-button">&times;</button>
+      <h2>Demander une nouvelle carte</h2>
+      
+      <div id="card-modal-alert-message" class="modal-alert-message"></div>
+
+      <form id="requestCardForm">
+        <div class="form-group">
+          <label for="cardAccountSelect">Sélectionnez le compte</label>
+          <select id="cardAccountSelect" required>
+                     </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="cardTypeSelect">Type de carte</label>
+        <select id="cardTypeSelect" required>
+          <option value="" disabled selected>Choisir un type</option>
+          <option value="physique">Carte physique</option>
+          <option value="virtuelle">Carte virtuelle</option>
+        </select>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Demander</button>
+      </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const API_BASE_URL = 'http://localhost:5000/api';
+      const userToken = localStorage.getItem('userToken');
+      const userFirstName = localStorage.getItem('userFirstName');
+      const userLastName = localStorage.getItem('userLastName');
+
+      if (!userToken) {
+        alert('Vous devez être connecté pour accéder à cette page.');
+        window.location.href = 'login.html';
+        return;
+      }
+      const userAvatar = document.getElementById('user-avatar');
+      if (userFirstName && userLastName) {
+          userAvatar.textContent = `${userFirstName.charAt(0)}${userLastName.charAt(0)}`.toUpperCase();
+      } else {
+          userAvatar.textContent = 'US';
+      }
+
+      const cardsGrid = document.getElementById('cardsGrid');
+      const noCardsMessage = document.getElementById('noCardsMessage');
+      const cardTransactionFilter = document.getElementById('cardTransactionFilter');
+      
+      // Éléments de la modale
+      const requestCardBtn = document.getElementById('requestCardBtn');
+      const requestCardModal = document.getElementById('requestCardModal');
+      const closeCardModalBtn = document.getElementById('closeCardModalBtn');
+      const requestCardForm = document.getElementById('requestCardForm');
+      const cardAccountSelect = document.getElementById('cardAccountSelect');
+      const cardTypeSelect = document.getElementById('cardTypeSelect');
+      const modalAlertMessage = document.getElementById('card-modal-alert-message');
+      
+      const formatCurrency = (amount) => {
+          return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(amount);
+      };
+
+      const showModal = () => {
+        requestCardModal.style.display = 'flex';
+      };
+
+      const closeModal = () => {
+        requestCardModal.style.display = 'none';
+        requestCardForm.reset();
+        hideModalAlert();
+      };
+
+      const showModalAlert = (message, type) => {
+        modalAlertMessage.textContent = message;
+        modalAlertMessage.className = `modal-alert-message ${type}`;
+        modalAlertMessage.style.display = 'block';
+      };
+
+      const hideModalAlert = () => {
+        modalAlertMessage.style.display = 'none';
+        modalAlertMessage.textContent = '';
+        modalAlertMessage.className = 'modal-alert-message';
+      };
+
+      const displayCard = (card) => {
+          const cardItem = document.createElement('div');
+          cardItem.className = `card-item ${card.cardType}`;
+          cardItem.setAttribute('data-card-id', card.id);
+
+          cardItem.innerHTML = `
+              <div class="card-header">
+                  <div class="card-actions">
+                      <button class="toggle-cvv-btn"><i class="fas fa-eye"></i></button>
+                      <button class="block-card-btn" data-card-id="${card.id}"><i class="fas fa-lock"></i></button>
+                  </div>
+              </div>
+              <div class="card-details">
+                  <p class="card-number">•••• •••• •••• ${card.cardLastFour}</p>
+                  <p class="card-type-text">${card.cardType} - Compte ${card.accountNumber}</p>
+                  <div class="card-footer">
+                      <span>Expire: ${card.expiryDate}</span>
+                      <span class="cvv-display">CVV: ${card.cvvPlaceholder}</span>
+                  </div>
+              </div>
+              ${card.cardType === 'virtuelle' ? `<div class="card-badge"><i class="fas fa-mobile-alt"></i> Carte virtuelle</div>` : ''}
+              <div class="card-limits">
+                  <div class="limit-item">
+                      <small>Limite de paiement journalière</small>
+                      <p>${formatCurrency(card.dailyPaymentLimit)}</p>
+                  </div>
+                  <div class="limit-item">
+                      <small>Limite de retrait journalière</small>
+                      <p>${formatCurrency(card.dailyWithdrawalLimit)}</p>
+                  </div>
+              </div>
+          `;
+          cardsGrid.appendChild(cardItem);
+
+          cardItem.querySelector('.block-card-btn').addEventListener('click', async (e) => {
+            const cardIdToBlock = e.currentTarget.dataset.cardId;
+            if (confirm('Voulez-vous vraiment bloquer cette carte ?')) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/cards/${cardIdToBlock}/status`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${userToken}`
+                        },
+                        body: JSON.stringify({ status: 'blocked' })
+                    });
+                    const data = await response.json();
+                    if (response.ok) {
+                        alert(data.message);
+                        fetchCards();
+                    } else {
+                        alert('Erreur: ' + (data.message || 'Impossible de bloquer la carte.'));
+                    }
+                } catch (error) {
+                    console.error('Erreur lors du blocage de la carte:', error);
+                    alert('Erreur réseau ou interne lors du blocage de la carte.');
+                }
+            }
+          });
+      };
+
+      const fetchCards = async () => {
+        cardsGrid.innerHTML = '';
+        cardTransactionFilter.innerHTML = '<option value="">Toutes les cartes</option>';
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/cards`, {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${userToken}`
+            }
+          });
+
+          if (!response.ok) {
+            if (response.status === 401 || response.status === 403) {
+                alert('Session expirée ou non autorisée. Veuillez vous reconnecter.');
+                localStorage.removeItem('userToken');
+                window.location.href = 'login.html';
+                return;
+            }
+            throw new Error(`Erreur HTTP: ${response.status}`);
+          }
+
+          const { cards } = await response.json();
+          
+          if (cards.length === 0) {
+            noCardsMessage.style.display = 'block';
+          } else {
+            noCardsMessage.style.display = 'none';
+            cards.forEach(card => {
+              displayCard(card);
+              const option = document.createElement('option');
+              option.value = card.id;
+              option.textContent = `Carte ${card.cardType} •••• ${card.cardLastFour}`;
+              cardTransactionFilter.appendChild(option);
+            });
+          }
+        } catch (error) {
+          console.error('Erreur lors du chargement des cartes :', error);
+          cardsGrid.innerHTML = '<p style="color: var(--error); text-align: center;">Erreur lors du chargement de vos cartes. Veuillez réessayer.</p>';
+          noCardsMessage.style.display = 'none';
+        }
+      };
+      
+      const fetchAccounts = async () => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/accounts`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${userToken}`
+                }
+            });
+            if (!response.ok) throw new Error('Erreur de récupération des comptes');
+            const { accounts } = await response.json();
+            return accounts;
+        } catch (error) {
+            console.error('Erreur lors du chargement des comptes :', error);
+            showModalAlert('Erreur lors du chargement de la liste de vos comptes.', 'error');
+            return [];
+        }
+      };
+
+      // Gestionnaire d'événement pour le bouton "Demander une carte"
+      requestCardBtn.addEventListener('click', async () => {
+          const accounts = await fetchAccounts();
+          if (accounts.length === 0) {
+              showModalAlert('Vous devez avoir un compte pour demander une carte.', 'error');
+              return;
+          }
+          
+          // Remplir le select avec les comptes de l'utilisateur
+          cardAccountSelect.innerHTML = accounts.map(acc => `<option value="${acc.accountNumber}">${acc.accountNumber} (${acc.accountType})</option>`).join('');
+          cardTypeSelect.value = ''; // Réinitialiser la sélection du type
+          showModal();
+      });
+      
+      // Gestionnaire de soumission du formulaire de la modale
+      // Front-end : cards.html
+requestCardForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideModalAlert();
+    
+    const accountNumber = cardAccountSelect.value;
+    const cardType = cardTypeSelect.value;
+    
+    if (!accountNumber || !cardType) {
+        showModalAlert('Veuillez sélectionner un compte et un type de carte.', 'error');
+        return;
+    }
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/cards`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${userToken}`
+            },
+            body: JSON.stringify({
+                accountNumber: accountNumber,
+                cardType: cardType
+            })
+        });
+
+        // Ajoutez la vérification ici pour la déconnexion automatique
+        if (response.status === 401 || response.status === 403) {
+            alert('Votre session a expiré. Veuillez vous reconnecter.');
+            localStorage.removeItem('userToken');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const data = await response.json();
+        if (response.ok) {
+            showModalAlert(data.message, 'success');
+            setTimeout(() => {
+                closeModal();
+                fetchCards();
+            }, 2000);
+        } else {
+            // Le serveur a renvoyé une erreur 400 (Bad Request) ou 500, le message est dans `data.message`
+            showModalAlert('Erreur: ' + (data.message || 'Impossible de demander la carte.'), 'error');
+        }
+    } catch (error) {
+        console.error('Erreur lors de la demande de carte :', error);
+        showModalAlert('Erreur réseau ou interne lors de la demande de carte.', 'error');
+    }
+});
+
+      // Fermer la modale
+      closeCardModalBtn.addEventListener('click', closeModal);
+      window.addEventListener('click', (event) => {
+        if (event.target === requestCardModal) {
+          closeModal();
+        }
+      });
+      
+      fetchCards();
+    });
+  </script>
+</body>
+</html>
